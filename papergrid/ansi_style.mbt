@@ -6,7 +6,7 @@ priv struct SgrState {
   mut foreground : String?
   mut background : String?
   mut underline_color : String?
-  mut font : Int?
+  mut font : Int32?
   mut reset : Bool
   mut unknown : Bool
 }
@@ -34,7 +34,7 @@ fn SgrState::has_any(self : SgrState) -> Bool {
 }
 
 ///|
-fn sgr_number(text : String) -> Int? {
+fn sgr_number(text : String) -> Int32? {
   guard !text.is_empty() else { return None }
   let chars = text.to_array()
   let start = if chars[0] == '+' { 1 } else { 0 }
@@ -52,9 +52,9 @@ fn sgr_number(text : String) -> Int? {
 ///|
 fn sgr_extended(
   parts : Array[String],
-  index : Int,
-  code : Int,
-) -> (String?, Int) {
+  index : Int32,
+  code : Int32,
+) -> (String?, Int32) {
   guard index < parts.length() else { return (None, index) }
   let count = match parts[index] {
     "2" => 3
@@ -101,10 +101,10 @@ fn SgrState::update(self : SgrState, sequence : String) -> Unit {
         self.reset = true
         self.unknown = false
       }
-      1..=9 | 20 | 21 | 26 | 51..=53 | 60..=64 | 73 | 74 =>
+      1..<=9 | 20 | 21 | 26 | 51..<=53 | 60..<=64 | 73 | 74 =>
         self.flags[code] = true
       10 => self.font = None
-      11..=19 => self.font = Some(code)
+      11..<=19 => self.font = Some(code)
       22 => {
         self.flags[1] = false
         self.flags[2] = false
@@ -118,9 +118,9 @@ fn SgrState::update(self : SgrState, sequence : String) -> Unit {
         self.flags[5] = false
         self.flags[6] = false
       }
-      27..=29 => self.flags[code - 20] = false
-      30..=37 | 90..=97 => self.foreground = Some(part)
-      40..=47 | 100..=107 => self.background = Some(part)
+      27..<=29 => self.flags[code - 20] = false
+      30..<=37 | 90..<=97 => self.foreground = Some(part)
+      40..<=47 | 100..<=107 => self.background = Some(part)
       38 | 48 | 58 => {
         let (color, next) = sgr_extended(parts, index, code)
         index = next

@@ -4677,7 +4677,7 @@ test "merge_vertical_then_horizontal_4" {
 }
 
 ///|
-fn matrix_n_cols(rows : Int, cols : Int) -> @tabular.Table {
+fn matrix_n_cols(rows : Int32, cols : Int32) -> @tabular.Table {
   let data = []
   let header = []
   for c in 0..<cols {

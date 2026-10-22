@@ -32,7 +32,7 @@ pub fn Table::duplicate(self : Table, duplication : Duplicate) -> Table {
   let records = @papergrid.IterRecords::new(self.rows)
   let row_count = records.count_rows()
   let col_count = records.count_cols()
-  let valid = (cell : (Int, Int)) => {
+  let valid = (cell : (Int32, Int32)) => {
     cell.0 >= 0 && cell.0 < row_count && cell.1 >= 0 && cell.1 < col_count
   }
   let source : Array[String] = []

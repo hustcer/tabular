@@ -1,8 +1,8 @@
 ///|
 /// Dimensions computed using cached cell text widths and line counts.
 pub struct PeekableGridDimension {
-  mut widths : Array[Int]
-  mut heights : Array[Int]
+  mut widths : Array[Int32]
+  mut heights : Array[Int32]
 } derive(Eq, Debug)
 
 ///|
@@ -14,7 +14,7 @@ pub fn PeekableGridDimension::default() -> PeekableGridDimension {
 pub fn PeekableGridDimension::measure_widths(
   records : IterRecords,
   config : SpannedConfig,
-) -> Array[Int] {
+) -> Array[Int32] {
   measure_axis(records, config, true, cached=true)
 }
 
@@ -22,7 +22,7 @@ pub fn PeekableGridDimension::measure_widths(
 pub fn PeekableGridDimension::measure_heights(
   records : IterRecords,
   config : SpannedConfig,
-) -> Array[Int] {
+) -> Array[Int32] {
   measure_axis(records, config, false, cached=true)
 }
 
@@ -30,7 +30,7 @@ pub fn PeekableGridDimension::measure_heights(
 pub fn PeekableGridDimension::measure(
   records : IterRecords,
   config : SpannedConfig,
-) -> (Array[Int], Array[Int]) {
+) -> (Array[Int32], Array[Int32]) {
   (
     PeekableGridDimension::measure_widths(records, config),
     PeekableGridDimension::measure_heights(records, config),
@@ -51,30 +51,30 @@ pub fn PeekableGridDimension::estimate(
 ///|
 pub fn PeekableGridDimension::dimensions(
   self : PeekableGridDimension,
-) -> (Array[Int], Array[Int]) {
+) -> (Array[Int32], Array[Int32]) {
   (self.widths.copy(), self.heights.copy())
 }
 
 ///|
 pub fn PeekableGridDimension::get_width(
   self : PeekableGridDimension,
-  col : Int,
-) -> Int {
+  col : Int32,
+) -> Int32 {
   self.widths[col]
 }
 
 ///|
 pub fn PeekableGridDimension::get_height(
   self : PeekableGridDimension,
-  row : Int,
-) -> Int {
+  row : Int32,
+) -> Int32 {
   self.heights[row]
 }
 
 ///|
 pub fn IterGridDimension::set_heights(
   self : IterGridDimension,
-  heights : Array[Int],
+  heights : Array[Int32],
 ) -> Unit {
   self.heights = Some(heights.copy())
 }

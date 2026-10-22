@@ -2,20 +2,20 @@
 /// A table region used by configuration and selection APIs.
 pub(all) enum Entity {
   Global
-  Row(Int)
-  Col(Int)
-  Cell(Int, Int)
+  Row(Int32)
+  Col(Int32)
+  Cell(Int32, Int32)
 } derive(Eq, Debug)
 
 ///|
 /// Enumerate valid positions in row-major order within an entity.
 pub fn Entity::iter(
   self : Entity,
-  row_count : Int,
-  col_count : Int,
-) -> Iter[(Int, Int)] {
-  let row_count = Int::max(0, row_count)
-  let col_count = Int::max(0, col_count)
+  row_count : Int32,
+  col_count : Int32,
+) -> Iter[(Int32, Int32)] {
+  let row_count = Int32::max(0, row_count)
+  let col_count = Int32::max(0, col_count)
   let (row_start, row_end, col_start, col_end) = match self {
     Global => (0, row_count, 0, col_count)
     Row(row) => {

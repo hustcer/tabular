@@ -49,8 +49,8 @@ pub fn Borders::has_vertical(self : Borders) -> Bool {
 ///|
 pub fn SpannedConfig::has_vertical(
   self : SpannedConfig,
-  col : Int,
-  columns : Int,
+  col : Int32,
+  columns : Int32,
 ) -> Bool {
   if col < 0 || col > columns {
     return false
@@ -72,8 +72,8 @@ pub fn SpannedConfig::has_vertical(
 ///|
 pub fn SpannedConfig::has_horizontal(
   self : SpannedConfig,
-  row : Int,
-  rows : Int,
+  row : Int32,
+  rows : Int32,
 ) -> Bool {
   if row < 0 || row > rows {
     return false
@@ -103,8 +103,8 @@ pub fn SpannedConfig::has_horizontal(
 ///|
 pub fn SpannedConfig::count_vertical(
   self : SpannedConfig,
-  columns : Int,
-) -> Int {
+  columns : Int32,
+) -> Int32 {
   let mut count = 0
   for col in 0..<=columns {
     if self.has_vertical(col, columns) {
@@ -115,7 +115,10 @@ pub fn SpannedConfig::count_vertical(
 }
 
 ///|
-pub fn SpannedConfig::count_horizontal(self : SpannedConfig, rows : Int) -> Int {
+pub fn SpannedConfig::count_horizontal(
+  self : SpannedConfig,
+  rows : Int32,
+) -> Int32 {
   let mut count = 0
   for row in 0..<=rows {
     if self.has_horizontal(row, rows) {

@@ -21,16 +21,16 @@ pub struct Split {
   priv direction : SplitDirection
   priv mut behavior : SplitBehavior
   priv mut display : SplitDisplay
-  priv index : Int
+  priv index : Int32
 }
 
 ///|
-pub fn Split::col(index : Int) -> Split {
+pub fn Split::col(index : Int32) -> Split {
   { direction: SplitCol, behavior: SplitZip, display: SplitClean, index, }
 }
 
 ///|
-pub fn Split::row(index : Int) -> Split {
+pub fn Split::row(index : Int32) -> Split {
   { direction: SplitRow, behavior: SplitZip, display: SplitClean, index, }
 }
 
@@ -59,7 +59,7 @@ pub fn Split::retain(self : Split) -> Split {
 }
 
 ///|
-fn split_ceil_div(x : Int, y : Int) -> Int {
+fn split_ceil_div(x : Int32, y : Int32) -> Int32 {
   1 + (x - 1) / y
 }
 
@@ -70,7 +70,7 @@ fn split_push_row(rows : Array[Array[String]]) -> Unit {
 }
 
 ///|
-fn split_insert_row(rows : Array[Array[String]], index : Int) -> Unit {
+fn split_insert_row(rows : Array[Array[String]], index : Int32) -> Unit {
   let col_count = if rows.length() > 0 { rows[0].length() } else { 0 }
   rows.insert(index, Array::make(col_count, ""))
 }
@@ -83,19 +83,19 @@ fn split_push_col(rows : Array[Array[String]]) -> Unit {
 }
 
 ///|
-fn split_insert_col(rows : Array[Array[String]], col : Int) -> Unit {
+fn split_insert_col(rows : Array[Array[String]], col : Int32) -> Unit {
   for i in 0..<rows.length() {
     rows[i].insert(col, "")
   }
 }
 
 ///|
-fn split_remove_row(rows : Array[Array[String]], index : Int) -> Unit {
+fn split_remove_row(rows : Array[Array[String]], index : Int32) -> Unit {
   rows.remove(index) |> ignore
 }
 
 ///|
-fn split_remove_col(rows : Array[Array[String]], col : Int) -> Unit {
+fn split_remove_col(rows : Array[Array[String]], col : Int32) -> Unit {
   for i in 0..<rows.length() {
     if col < rows[i].length() {
       rows[i].remove(col) |> ignore
@@ -106,9 +106,9 @@ fn split_remove_col(rows : Array[Array[String]], col : Int) -> Unit {
 ///|
 fn split_format_position(
   direction : SplitDirection,
-  primary_index : Int,
-  secondary_index : Int,
-) -> (Int, Int) {
+  primary_index : Int32,
+  secondary_index : Int32,
+) -> (Int32, Int32) {
   match direction {
     SplitCol => (secondary_index, primary_index)
     SplitRow => (primary_index, secondary_index)
@@ -118,11 +118,11 @@ fn split_format_position(
 ///|
 fn split_copy_section(
   rows : Array[Array[String]],
-  section_length : Int,
-  section_index : Int,
-  primary_length : Int,
-  from_secondary_index : Int,
-  to_secondary_index : Int,
+  section_length : Int32,
+  section_index : Int32,
+  primary_length : Int32,
+  from_secondary_index : Int32,
+  to_secondary_index : Int32,
   direction : SplitDirection,
 ) -> Bool {
   let mut section_is_empty = true

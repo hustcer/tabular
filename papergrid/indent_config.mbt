@@ -21,8 +21,8 @@ pub fn SpannedConfig::set_padding_sides(
 ///|
 pub fn SpannedConfig::get_padding(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> Sides[Indent] {
   let (left, right, top, bottom) = self.padding_at(row, col)
   let fills = self.padding_fill_at(row, col)
@@ -37,8 +37,8 @@ pub fn SpannedConfig::get_padding(
 ///|
 fn SpannedConfig::padding_fill_at(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> Sides[Char] {
   let mut fills = Sides::filled(' ')
   for rule in self.padding_fills {
@@ -61,8 +61,8 @@ pub fn SpannedConfig::set_padding_color(
 ///|
 pub fn SpannedConfig::get_padding_color(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> Sides[ANSIBuf?] {
   let mut colors : Sides[ANSIBuf?] = Sides::filled(None)
   for rule in self.padding_colors {
@@ -135,8 +135,8 @@ pub fn SpannedConfig::get_margin_offsets(self : SpannedConfig) -> Sides[Offset] 
 ///|
 fn[T] remap_side_rules(
   rules : Array[(Scope, T)],
-  row_map : Array[Int],
-  col_map : Array[Int],
+  row_map : Array[Int32],
+  col_map : Array[Int32],
 ) -> Unit {
   let mapped = []
   for rule in rules {

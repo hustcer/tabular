@@ -350,7 +350,7 @@ pub fn Borders::build_line(
   fill : Char?,
   intersection : Char?,
   right : Char?,
-  widths : Array[Int],
+  widths : Array[Int32],
 ) -> String {
   if widths.is_empty() {
     return ""

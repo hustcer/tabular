@@ -15,7 +15,7 @@ fn upstream_width_arrays(values : Array[Array[String]]) -> @tabular.Table {
 }
 
 ///|
-fn upstream_assert_width(text : String, width : Int) -> Unit raise {
+fn upstream_assert_width(text : String, width : Int32) -> Unit raise {
   for line in @papergrid.get_lines(text) {
     assert_eq(@papergrid.get_line_width(line), width)
   }

@@ -5,19 +5,19 @@ pub using @papergrid {type Offset}
 /// Reverse a contiguous range of rows or columns.
 pub struct Reverse {
   priv columns : Bool
-  priv start : Int
+  priv start : Int32
   priv end_ : Offset
 }
 
 ///|
 /// Reverse all rows from `start`, including `start`.
-pub fn Reverse::rows(start : Int) -> Reverse {
+pub fn Reverse::rows(start : Int32) -> Reverse {
   { columns: false, start, end_: End(0), }
 }
 
 ///|
 /// Reverse all columns from `start`, including `start`.
-pub fn Reverse::cols(start : Int) -> Reverse {
+pub fn Reverse::cols(start : Int32) -> Reverse {
   { columns: true, start, end_: End(0), }
 }
 
@@ -25,7 +25,7 @@ pub fn Reverse::cols(start : Int) -> Reverse {
 /// Reverse exactly `count` items, starting at the configured index.
 /// A negative count or a range extending past the table leaves it unchanged.
 /// Replaces any previous `take` or `exclude_last` bound.
-pub fn Reverse::take(self : Reverse, count : Int) -> Reverse {
+pub fn Reverse::take(self : Reverse, count : Int32) -> Reverse {
   { ..self, end_: Start(count), }
 }
 
@@ -40,7 +40,7 @@ pub fn Reverse::take(self : Reverse, count : Int) -> Reverse {
 ///   assert_eq(table.rows, [["a"], ["d"], ["c"], ["b"], ["e"]])
 /// }
 /// ```
-pub fn Reverse::exclude_last(self : Reverse, count : Int) -> Reverse {
+pub fn Reverse::exclude_last(self : Reverse, count : Int32) -> Reverse {
   { ..self, end_: End(count), }
 }
 

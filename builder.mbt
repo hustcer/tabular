@@ -23,7 +23,7 @@ pub fn Builder::push_record(self : Builder, row : Array[String]) -> Unit {
 ///|
 pub fn Builder::insert_record(
   self : Builder,
-  index : Int,
+  index : Int32,
   row : Array[String],
 ) -> Unit {
   if index < 0 || index > self.rows.length() {
@@ -33,7 +33,7 @@ pub fn Builder::insert_record(
 }
 
 ///|
-pub fn Builder::remove_record(self : Builder, index : Int) -> Unit {
+pub fn Builder::remove_record(self : Builder, index : Int32) -> Unit {
   if index >= 0 && index < self.rows.length() {
     self.rows.remove(index) |> ignore
   }
@@ -42,7 +42,7 @@ pub fn Builder::remove_record(self : Builder, index : Int) -> Unit {
 ///|
 pub fn Builder::insert_col(
   self : Builder,
-  index : Int,
+  index : Int32,
   col : Array[String],
 ) -> Unit {
   if index < 0 {
@@ -82,7 +82,7 @@ pub fn Builder::push_col(self : Builder, col : Array[String]) -> Unit {
 }
 
 ///|
-pub fn Builder::remove_col(self : Builder, index : Int) -> Unit {
+pub fn Builder::remove_col(self : Builder, index : Int32) -> Unit {
   if index < 0 {
     return
   }
@@ -148,12 +148,12 @@ pub fn Builder::build(self : Builder) -> Table {
 }
 
 ///|
-pub fn Builder::count_records(self : Builder) -> Int {
+pub fn Builder::count_records(self : Builder) -> Int32 {
   self.rows.length()
 }
 
 ///|
-pub fn Builder::count_cols(self : Builder) -> Int {
+pub fn Builder::count_cols(self : Builder) -> Int32 {
   let mut max = 0
   self.rows.each(row => if row.length() > max { max = row.length() })
   max
@@ -163,7 +163,7 @@ pub fn Builder::count_cols(self : Builder) -> Int {
 pub struct IndexBuilder {
   rows : Array[Array[String]]
   empty_cell : String
-  mut index_col : Int?
+  mut index_col : Int32?
   mut index_name : String?
   mut show_index : Bool
 }

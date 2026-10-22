@@ -42,8 +42,8 @@ fn join_lines(lines : Array[String]) -> String {
 fn format_content_once(
   value : String,
   format : Format,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> String {
   match format {
     Surround(prefix, suffix, _) => prefix + value + suffix
@@ -57,8 +57,8 @@ fn format_content_once(
 fn format_content(
   value : String,
   format : Format,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> String {
   let multiline = match format {
     Surround(_, _, multiline) => multiline
@@ -77,7 +77,7 @@ fn format_content(
 }
 
 ///|
-fn clamp_start(value : Int) -> Int {
+fn clamp_start(value : Int32) -> Int32 {
   if value < 0 {
     0
   } else {
@@ -86,7 +86,7 @@ fn clamp_start(value : Int) -> Int {
 }
 
 ///|
-fn clamp_end(value : Int, limit : Int) -> Int {
+fn clamp_end(value : Int32, limit : Int32) -> Int32 {
   if value < 0 || value > limit {
     limit
   } else {
@@ -95,7 +95,7 @@ fn clamp_end(value : Int, limit : Int) -> Int {
 }
 
 ///|
-fn resolve_indexes(start : Int, end_ : Int, count : Int) -> Array[Int] {
+fn resolve_indexes(start : Int32, end_ : Int32, count : Int32) -> Array[Int32] {
   let result = []
   if start <= -2 && end_ == 0 {
     let offset = -start - 2
@@ -114,7 +114,11 @@ fn resolve_indexes(start : Int, end_ : Int, count : Int) -> Array[Int] {
 }
 
 ///|
-fn[T] apply_skip_step(items : Array[T], skip_n : Int, step_n : Int) -> Array[T] {
+fn[T] apply_skip_step(
+  items : Array[T],
+  skip_n : Int32,
+  step_n : Int32,
+) -> Array[T] {
   let result = []
   let mut seen = 0
   items.each(item => {
@@ -131,7 +135,7 @@ fn[T] apply_skip_step(items : Array[T], skip_n : Int, step_n : Int) -> Array[T] 
 }
 
 ///|
-fn resolve_rows(rows : Rows, count : Int) -> Array[Int] {
+fn resolve_rows(rows : Rows, count : Int32) -> Array[Int32] {
   let base = resolve_indexes(rows.start, rows.end_, count)
   let after_exclude = match rows.exclude {
     Some(excluded_rows) => {
@@ -164,7 +168,7 @@ fn resolve_rows(rows : Rows, count : Int) -> Array[Int] {
 }
 
 ///|
-fn resolve_cols(cols : Cols, count : Int) -> Array[Int] {
+fn resolve_cols(cols : Cols, count : Int32) -> Array[Int32] {
   let base = resolve_indexes(cols.start, cols.end_, count)
   let after_exclude = match cols.exclude {
     Some(excluded_cols) => {
@@ -200,7 +204,7 @@ fn resolve_cols(cols : Cols, count : Int) -> Array[Int] {
 fn resolve_cols_by_name(
   rows : Array[Array[String]],
   by_name : ByColName,
-) -> Array[Int] {
+) -> Array[Int32] {
   if rows.is_empty() {
     return []
   }
@@ -214,8 +218,8 @@ fn resolve_cols_by_name(
 }
 
 ///|
-fn unique_cells(cells : Array[(Int, Int)]) -> Array[(Int, Int)] {
-  let seen : @hashset.HashSet[(Int, Int)] = @hashset.HashSet([])
+fn unique_cells(cells : Array[(Int32, Int32)]) -> Array[(Int32, Int32)] {
+  let seen : @hashset.HashSet[(Int32, Int32)] = @hashset.HashSet([])
   let result = []
   cells.each(cell => {
     if !seen.contains(cell) {
@@ -227,7 +231,7 @@ fn unique_cells(cells : Array[(Int, Int)]) -> Array[(Int, Int)] {
 }
 
 ///|
-fn unique_indexes(indexes : Array[Int]) -> Array[Int] {
+fn unique_indexes(indexes : Array[Int32]) -> Array[Int32] {
   let seen = @hashset.HashSet([])
   let result = []
   indexes.each(index => {
@@ -240,14 +244,14 @@ fn unique_indexes(indexes : Array[Int]) -> Array[Int] {
 }
 
 ///|
-fn sort_indexes_desc(indexes : Array[Int]) -> Array[Int] {
+fn sort_indexes_desc(indexes : Array[Int32]) -> Array[Int32] {
   let result = indexes.copy()
   result.sort()
   result.rev()
 }
 
 ///|
-fn build_identity_map(count : Int) -> Array[Int] {
+fn build_identity_map(count : Int32) -> Array[Int32] {
   let result = Array::make(count, -1)
   for index in 0..<count {
     result[index] = index
@@ -256,7 +260,7 @@ fn build_identity_map(count : Int) -> Array[Int] {
 }
 
 ///|
-fn build_extract_map(count : Int, indexes : Array[Int]) -> Array[Int] {
+fn build_extract_map(count : Int32, indexes : Array[Int32]) -> Array[Int32] {
   let result = Array::make(count, -1)
   let mut next = 0
   indexes.each(index => {
@@ -269,7 +273,7 @@ fn build_extract_map(count : Int, indexes : Array[Int]) -> Array[Int] {
 }
 
 ///|
-fn build_remove_map(count : Int, indexes : Array[Int]) -> Array[Int] {
+fn build_remove_map(count : Int32, indexes : Array[Int32]) -> Array[Int32] {
   let removed = @hashset.from_array(indexes[:])
   let result = Array::make(count, -1)
   let mut next = 0
@@ -284,7 +288,7 @@ fn build_remove_map(count : Int, indexes : Array[Int]) -> Array[Int] {
 }
 
 ///|
-fn remove_rows_at(rows : Array[Array[String]], indexes : Array[Int]) -> Unit {
+fn remove_rows_at(rows : Array[Array[String]], indexes : Array[Int32]) -> Unit {
   let unique = unique_indexes(indexes)
   let sorted = sort_indexes_desc(unique)
   sorted.each(index => {
@@ -295,7 +299,7 @@ fn remove_rows_at(rows : Array[Array[String]], indexes : Array[Int]) -> Unit {
 }
 
 ///|
-fn remove_cols_at(rows : Array[Array[String]], indexes : Array[Int]) -> Unit {
+fn remove_cols_at(rows : Array[Array[String]], indexes : Array[Int32]) -> Unit {
   let unique = unique_indexes(indexes)
   let sorted = sort_indexes_desc(unique)
   rows.each(row => {
@@ -310,7 +314,7 @@ fn remove_cols_at(rows : Array[Array[String]], indexes : Array[Int]) -> Unit {
 ///|
 fn extract_rows_at(
   rows : Array[Array[String]],
-  indexes : Array[Int],
+  indexes : Array[Int32],
 ) -> Array[Array[String]] {
   let result = []
   indexes.each(index => {
@@ -324,7 +328,7 @@ fn extract_rows_at(
 ///|
 fn extract_cols_at(
   rows : Array[Array[String]],
-  indexes : Array[Int],
+  indexes : Array[Int32],
 ) -> Array[Array[String]] {
   let result = []
   rows.each(row => {
@@ -342,9 +346,9 @@ fn extract_cols_at(
 ///|
 fn resolve_segment_cells(
   segment : Segment,
-  row_count : Int,
-  col_count : Int,
-) -> Array[(Int, Int)] {
+  row_count : Int32,
+  col_count : Int32,
+) -> Array[(Int32, Int32)] {
   let result = []
   let skip_n = segment.skip_n
   let step_n = segment.step_n
@@ -461,7 +465,7 @@ fn resolve_segment_cells(
 ///|
 fn apply_setting_to_row(
   config : @papergrid.SpannedConfig,
-  row : Int,
+  row : Int32,
   setting : Setting,
 ) -> Unit {
   match setting {
@@ -484,7 +488,7 @@ fn apply_setting_to_row(
 ///|
 fn apply_setting_to_col(
   config : @papergrid.SpannedConfig,
-  col : Int,
+  col : Int32,
   setting : Setting,
 ) -> Unit {
   match setting {
@@ -507,8 +511,8 @@ fn apply_setting_to_col(
 ///|
 fn apply_setting_to_cell(
   config : @papergrid.SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
   setting : Setting,
 ) -> Unit {
   match setting {
@@ -528,9 +532,9 @@ fn apply_setting_to_cell(
 ///|
 fn span_intersects_col(
   config : @papergrid.SpannedConfig,
-  row : Int,
-  col : Int,
-  span : Int,
+  row : Int32,
+  col : Int32,
+  span : Int32,
 ) -> Bool {
   let end_ = col + span
   for current = col; current < end_; current = current + 1 {
@@ -544,9 +548,9 @@ fn span_intersects_col(
 ///|
 fn span_intersects_row(
   config : @papergrid.SpannedConfig,
-  row : Int,
-  col : Int,
-  span : Int,
+  row : Int32,
+  col : Int32,
+  span : Int32,
 ) -> Bool {
   let end_ = row + span
   for current = row; current < end_; current = current + 1 {
@@ -560,9 +564,9 @@ fn span_intersects_row(
 ///|
 fn resolved_span_anchor(
   config : @papergrid.SpannedConfig,
-  row : Int,
-  col : Int,
-) -> (Int, Int) {
+  row : Int32,
+  col : Int32,
+) -> (Int32, Int32) {
   match config.span_anchor_for_source(row, col) {
     Some(anchor) => anchor
     None => (row, col)
@@ -573,9 +577,9 @@ fn resolved_span_anchor(
 fn apply_col_span(
   rows : Array[Array[String]],
   config : @papergrid.SpannedConfig,
-  row : Int,
-  col : Int,
-  size : Int,
+  row : Int32,
+  col : Int32,
+  size : Int32,
 ) -> Unit {
   if row < 0 || row >= rows.length() {
     return
@@ -631,9 +635,9 @@ fn apply_col_span(
 fn apply_row_span(
   rows : Array[Array[String]],
   config : @papergrid.SpannedConfig,
-  row : Int,
-  col : Int,
-  size : Int,
+  row : Int32,
+  col : Int32,
+  size : Int32,
 ) -> Unit {
   if rows.is_empty() || row < 0 || row >= rows.length() {
     return
@@ -688,8 +692,8 @@ fn apply_row_span(
 ///|
 fn apply_format_to_cell(
   rows : Array[Array[String]],
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
   format : Format,
 ) -> Unit {
   if row < 0 || row >= rows.length() {
@@ -705,7 +709,7 @@ fn apply_format_to_cell(
 ///|
 fn apply_setting_to_row_values(
   rows : Array[Array[String]],
-  row : Int,
+  row : Int32,
   setting : Setting,
 ) -> Unit {
   match setting {
@@ -725,7 +729,7 @@ fn apply_setting_to_row_values(
 ///|
 fn apply_setting_to_col_values(
   rows : Array[Array[String]],
-  col : Int,
+  col : Int32,
   setting : Setting,
 ) -> Unit {
   match setting {
@@ -743,8 +747,8 @@ fn apply_setting_to_col_values(
 fn apply_setting_to_cell_value(
   rows : Array[Array[String]],
   config : @papergrid.SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
   setting : Setting,
 ) -> Unit {
   match setting {
@@ -792,7 +796,7 @@ pub fn Builder::index(self : Builder) -> IndexBuilder {
 
 ///|
 /// Use the specified col as the index col (0-based).
-pub fn IndexBuilder::col(self : IndexBuilder, col : Int) -> IndexBuilder {
+pub fn IndexBuilder::col(self : IndexBuilder, col : Int32) -> IndexBuilder {
   self.index_col = Some(col)
   self
 }

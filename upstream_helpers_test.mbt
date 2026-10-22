@@ -1,6 +1,6 @@
 ///|
 // Equivalent to tabled/tests/util/matrix.rs::Matrix::new/to_table.
-fn upstream_matrix(row_count : Int, col_count : Int) -> @tabular.Table {
+fn upstream_matrix(row_count : Int32, col_count : Int32) -> @tabular.Table {
   let rows = Array::makei(row_count + 1, row => {
     Array::makei(col_count + 1, col => {
       if row == 0 {
@@ -21,7 +21,7 @@ fn upstream_matrix(row_count : Int, col_count : Int) -> @tabular.Table {
 
 ///|
 // Equivalent to Matrix::iter for tuples of i32, including Tabled headers.
-fn upstream_int_table(values : Array[Array[Int]]) -> @tabular.Table {
+fn upstream_int_table(values : Array[Array[Int32]]) -> @tabular.Table {
   let rows = [Array::make(values[0].length(), "i32")]
   for row in values {
     rows.push(row.map(value => value.to_string()))

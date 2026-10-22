@@ -15,7 +15,7 @@ pub fn IterGrid::new(
 }
 
 ///|
-fn render_indent(size : Int, fill : Char, color : ANSIBuf?) -> String {
+fn render_indent(size : Int32, fill : Char, color : ANSIBuf?) -> String {
   if size <= 0 {
     return ""
   }
@@ -25,13 +25,13 @@ fn render_indent(size : Int, fill : Char, color : ANSIBuf?) -> String {
 ///|
 fn render_cell(
   line : CellLine,
-  width : Int,
-  padding_left : Int,
-  padding_right : Int,
+  width : Int32,
+  padding_left : Int32,
+  padding_right : Int32,
   align : HAlign,
   records : IterRecords,
   config : SpannedConfig,
-  source : (Int, Int),
+  source : (Int32, Int32),
 ) -> String {
   let fills = config.padding_fill_at(source.0, source.1)
   let colors = config.get_padding_color(source.0, source.1)
@@ -61,10 +61,10 @@ fn render_cell(
       } else {
         line
       }
-      Int::max(width, string_display_width(line))
+      Int32::max(width, string_display_width(line))
     })
   }
-  let gap = Int::max(0, available - cell_width)
+  let gap = Int32::max(0, available - cell_width)
   let (left_fill, right_fill) = match align {
     Left => (0, gap)
     Right => (gap, 0)
@@ -74,7 +74,7 @@ fn render_cell(
   render_justification(format, left_fill) +
   render_colored_text(content, format.color) +
   render_justification(format, right_fill) +
-  render_justification(format, Int::max(0, cell_width - line_width)) +
+  render_justification(format, Int32::max(0, cell_width - line_width)) +
   render_indent(padding_right, fills.right, colors.right)
 }
 
@@ -87,7 +87,7 @@ fn render_colored_text(text : String, color : ANSIBuf?) -> String {
 }
 
 ///|
-fn render_justification(format : TextFormat, count : Int) -> String {
+fn render_justification(format : TextFormat, count : Int32) -> String {
   if count <= 0 {
     return ""
   }
@@ -116,7 +116,7 @@ fn CellLine::has_text(self : CellLine) -> Bool {
 fn display_lines(
   records : IterRecords,
   config : SpannedConfig,
-  source : (Int, Int),
+  source : (Int32, Int32),
 ) -> Array[String] {
   let lines = processed_lines(
     records.get_cell(source.0, source.1),
@@ -139,11 +139,11 @@ fn display_lines(
 
 ///|
 fn span_width(
-  widths : Array[Int],
+  widths : Array[Int32],
   borders : Borders,
-  start : Int,
-  span : Int,
-) -> Int {
+  start : Int32,
+  span : Int32,
+) -> Int32 {
   let end_ = if start + span < widths.length() {
     start + span
   } else {
@@ -160,7 +160,7 @@ fn span_width(
 }
 
 ///|
-fn blank_values(count_cols : Int, kind : CellLine) -> Array[CellLine] {
+fn blank_values(count_cols : Int32, kind : CellLine) -> Array[CellLine] {
   let values = []
   for _ in 0..<count_cols {
     values.push(kind)
@@ -169,7 +169,7 @@ fn blank_values(count_cols : Int, kind : CellLine) -> Array[CellLine] {
 }
 
 ///|
-fn sum_range(values : Array[Int], start : Int, end_ : Int) -> Int {
+fn sum_range(values : Array[Int32], start : Int32, end_ : Int32) -> Int32 {
   let mut total = 0
   for index = start; index < end_; index = index + 1 {
     total = total + values[index]
@@ -180,8 +180,8 @@ fn sum_range(values : Array[Int], start : Int, end_ : Int) -> Int {
 ///|
 fn boundary_has_line(
   config : SpannedConfig,
-  boundary_row : Int,
-  count_rows : Int,
+  boundary_row : Int32,
+  count_rows : Int32,
 ) -> Bool {
   if boundary_row <= 0 || boundary_row >= count_rows {
     return false
@@ -197,10 +197,10 @@ fn boundary_has_line(
 ///|
 fn count_range_boundaries(
   config : SpannedConfig,
-  count_rows : Int,
-  start : Int,
-  end_ : Int,
-) -> Int {
+  count_rows : Int32,
+  start : Int32,
+  end_ : Int32,
+) -> Int32 {
   let mut total = 0
   for boundary_row = start + 1
       boundary_row < end_
@@ -213,7 +213,12 @@ fn count_range_boundaries(
 }
 
 ///|
-fn inc_range(values : Array[Int], size : Int, start : Int, end_ : Int) -> Unit {
+fn inc_range(
+  values : Array[Int32],
+  size : Int32,
+  start : Int32,
+  end_ : Int32,
+) -> Unit {
   let span = end_ - start
   if span <= 0 || size <= 0 {
     return
@@ -230,7 +235,11 @@ fn inc_range(values : Array[Int], size : Int, start : Int, end_ : Int) -> Unit {
 }
 
 ///|
-fn row_span_anchor(config : SpannedConfig, row : Int, col : Int) -> (Int, Int)? {
+fn row_span_anchor(
+  config : SpannedConfig,
+  row : Int32,
+  col : Int32,
+) -> (Int32, Int32)? {
   let mut index = config.row_spans.length() - 1
   while index >= 0 {
     let item = config.row_spans[index]
@@ -249,8 +258,8 @@ fn row_span_anchor(config : SpannedConfig, row : Int, col : Int) -> (Int, Int)? 
 ///|
 fn row_span_crosses_boundary(
   config : SpannedConfig,
-  boundary_row : Int,
-  col : Int,
+  boundary_row : Int32,
+  col : Int32,
 ) -> Bool {
   for index in 0..<config.row_spans.length() {
     let item = config.row_spans[index]
@@ -268,9 +277,9 @@ fn row_span_crosses_boundary(
 ///|
 fn row_span_boundary_anchor(
   config : SpannedConfig,
-  boundary_row : Int,
-  col : Int,
-) -> (Int, Int)? {
+  boundary_row : Int32,
+  col : Int32,
+) -> (Int32, Int32)? {
   match row_span_anchor(config, boundary_row, col) {
     Some(anchor) =>
       if boundary_row > anchor.0 &&
@@ -286,9 +295,9 @@ fn row_span_boundary_anchor(
 ///|
 fn display_anchor_for(
   config : SpannedConfig,
-  row : Int,
-  col : Int,
-) -> (Int, Int)? {
+  row : Int32,
+  col : Int32,
+) -> (Int32, Int32)? {
   match row_span_anchor(config, row, col) {
     Some(anchor) => if anchor.1 == col { Some(anchor) } else { None }
     None =>
@@ -303,21 +312,21 @@ fn display_anchor_for(
 ///|
 fn span_source_for_anchor(
   config : SpannedConfig,
-  anchor_row : Int,
-  anchor_col : Int,
-) -> (Int, Int) {
+  anchor_row : Int32,
+  anchor_col : Int32,
+) -> (Int32, Int32) {
   config.span_source_at(anchor_row, anchor_col)
 }
 
 ///|
 fn row_metrics(
   records : IterRecords,
-  count_cols : Int,
+  count_cols : Int32,
   config : SpannedConfig,
-) -> Array[Int] {
+) -> Array[Int32] {
   let count_rows = records.count_rows()
   let content_heights = Array::make(count_rows, 0)
-  let spans : Array[(Int, Int, Int)] = []
+  let spans : Array[(Int32, Int32, Int32)] = []
   for row in 0..<count_rows {
     for col in 0..<count_cols {
       if !config.is_cell_visible(row, col) {
@@ -335,14 +344,14 @@ fn row_metrics(
       if rowspan > 1 {
         spans.push((row, rowspan, height))
       } else {
-        content_heights[row] = Int::max(content_heights[row], height)
+        content_heights[row] = Int32::max(content_heights[row], height)
       }
     }
   }
 
   for entry in spans {
     let (row, span, needed) = entry
-    let end_ = Int::min(count_rows, row + span)
+    let end_ = Int32::min(count_rows, row + span)
     let current = sum_range(content_heights, row, end_) +
       count_range_boundaries(config, count_rows, row, end_)
     if needed > current {
@@ -356,10 +365,10 @@ fn row_metrics(
 fn cell_content_for_row(
   records : IterRecords,
   config : SpannedConfig,
-  row_heights : Array[Int],
-  row : Int,
-  col : Int,
-  line_index : Int,
+  row_heights : Array[Int32],
+  row : Int32,
+  col : Int32,
+  line_index : Int32,
 ) -> CellLine {
   let anchor = match display_anchor_for(config, row, col) {
     Some(anchor) => anchor
@@ -369,8 +378,8 @@ fn cell_content_for_row(
   if anchor.0 == row && config.row_span_at(anchor.0, anchor.1) <= 1 {
     let lines = display_lines(records, config, source)
     let (_, _, top, _) = config.padding_at(source.0, source.1)
-    let cell_height = Int::min(lines.length(), row_heights[row])
-    let missing = Int::max(0, row_heights[row] - top - cell_height)
+    let cell_height = Int32::min(lines.length(), row_heights[row])
+    let missing = Int32::max(0, row_heights[row] - top - cell_height)
     let valign = config.valign_at(source.0, source.1)
     let top_fill = top +
       (match valign {
@@ -397,8 +406,8 @@ fn cell_content_for_row(
     count_range_boundaries(config, row_heights.length(), anchor.0, end_)
   let lines = display_lines(records, config, source)
   let (_, _, top, _) = config.padding_at(source.0, source.1)
-  let cell_height = Int::min(lines.length(), total_height)
-  let missing = Int::max(0, total_height - top - cell_height)
+  let cell_height = Int32::min(lines.length(), total_height)
+  let missing = Int32::max(0, total_height - top - cell_height)
   let valign = config.valign_at(source.0, source.1)
   let top_fill = top +
     (match valign {
@@ -427,9 +436,9 @@ fn cell_content_for_row(
 fn cell_content_for_boundary(
   records : IterRecords,
   config : SpannedConfig,
-  row_heights : Array[Int],
-  boundary_row : Int,
-  col : Int,
+  row_heights : Array[Int32],
+  boundary_row : Int32,
+  col : Int32,
 ) -> CellLine {
   let anchor = match row_span_boundary_anchor(config, boundary_row, col) {
     Some(anchor) => anchor
@@ -446,8 +455,8 @@ fn cell_content_for_boundary(
     count_range_boundaries(config, row_heights.length(), anchor.0, end_)
   let lines = display_lines(records, config, source)
   let (_, _, top, _) = config.padding_at(source.0, source.1)
-  let cell_height = Int::min(lines.length(), total_height)
-  let missing = Int::max(0, total_height - top - cell_height)
+  let cell_height = Int32::min(lines.length(), total_height)
+  let missing = Int32::max(0, total_height - top - cell_height)
   let valign = config.valign_at(source.0, source.1)
   let top_fill = top +
     (match valign {
@@ -476,11 +485,11 @@ fn cell_content_for_boundary(
 fn render_split_line(
   records : IterRecords,
   borders : Borders,
-  widths : Array[Int],
-  boundary_row : Int,
-  count_cols : Int,
+  widths : Array[Int32],
+  boundary_row : Int32,
+  count_cols : Int32,
   config : SpannedConfig,
-  row_heights : Array[Int],
+  row_heights : Array[Int32],
 ) -> String {
   let mut has_uncovered = false
   let mut has_content = false
@@ -616,10 +625,10 @@ fn render_split_line(
 fn render_row_line(
   records : IterRecords,
   borders : Borders,
-  widths : Array[Int],
+  widths : Array[Int32],
   values : Array[CellLine],
-  row_index : Int,
-  count_cols : Int,
+  row_index : Int32,
+  count_cols : Int32,
   config : SpannedConfig,
 ) -> String {
   let has_overrides = config.has_cell_borders()
@@ -708,11 +717,11 @@ fn render_row_line(
 fn render_row(
   records : IterRecords,
   borders : Borders,
-  widths : Array[Int],
-  row_index : Int,
-  count_cols : Int,
+  widths : Array[Int32],
+  row_index : Int32,
+  count_cols : Int32,
   config : SpannedConfig,
-  row_heights : Array[Int],
+  row_heights : Array[Int32],
 ) -> Array[String] {
   let lines = []
   for line_index = 0
@@ -738,13 +747,13 @@ fn render_row(
 /// row_boundary: 0 = above row 0, count_rows = below last row
 fn build_line_with_overrides(
   config : SpannedConfig,
-  widths : Array[Int],
+  widths : Array[Int32],
   default_left : Char?,
   default_fill : Char?,
   default_intersection : Char?,
   default_right : Char?,
-  row_boundary : Int,
-  count_cols : Int,
+  row_boundary : Int32,
+  count_cols : Int32,
 ) -> String {
   let left = match config.intersection_override_at(row_boundary, 0) {
     Some(ch) => Some(ch)
@@ -1004,7 +1013,7 @@ pub fn IterGrid::to_string(self : IterGrid) -> String {
 
   // Apply margin if configured
   if self.config.has_margin() {
-    let total_width = widths.iter().take(count_cols).fold(init=0, Int::add) +
+    let total_width = widths.iter().take(count_cols).fold(init=0, Int32::add) +
       self.config.count_vertical(count_cols)
     let full_width = total_width +
       self.config.margin_left +
@@ -1068,11 +1077,11 @@ pub fn IterGrid::to_string(self : IterGrid) -> String {
 /// `offset` uses Start semantics: lines before offset get spaces, lines at/after get fill.
 fn margin_vertical_str(
   fill : Char,
-  size : Int,
-  offset : Int,
+  size : Int32,
+  offset : Int32,
   color : ANSIBuf?,
-  line : Int,
-  height : Int,
+  line : Int32,
+  height : Int32,
 ) -> String {
   if size == 0 {
     return ""
@@ -1103,10 +1112,10 @@ fn margin_vertical_str(
 /// `offset` uses Start semantics: cols before offset get spaces, rest get fill.
 fn margin_horizontal_lines(
   fill : Char,
-  size : Int,
-  offset : Int,
+  size : Int32,
+  offset : Int32,
   color : ANSIBuf?,
-  width : Int,
+  width : Int32,
 ) -> Array[String] {
   if size == 0 {
     return []

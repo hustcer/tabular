@@ -1,6 +1,6 @@
 ///|
 struct PanelConfig {
-  index : Int
+  index : Int32
   text : String
   is_horizontal : Bool
 }
@@ -8,7 +8,7 @@ struct PanelConfig {
 ///|
 /// Insert a horizontal panel at the given row index.
 /// The panel text spans all cols.
-pub fn Panel::horizontal(row : Int, text : String) -> PanelConfig {
+pub fn Panel::horizontal(row : Int32, text : String) -> PanelConfig {
   { index: row, text, is_horizontal: true, }
 }
 
@@ -27,7 +27,7 @@ pub fn Panel::footer(text : String) -> PanelConfig {
 ///|
 /// Insert a vertical panel at the given col index.
 /// The panel text spans all rows.
-pub fn Panel::vertical(col : Int, text : String) -> PanelConfig {
+pub fn Panel::vertical(col : Int32, text : String) -> PanelConfig {
   { index: col, text, is_horizontal: false, }
 }
 
@@ -44,7 +44,7 @@ pub fn Table::panel(self : Table, panel : PanelConfig) -> Table {
 
 ///|
 /// Split a string by character width, inserting newlines.
-fn split_string_by_width(s : String, width : Int) -> String {
+fn split_string_by_width(s : String, width : Int32) -> String {
   if width <= 0 {
     return ""
   }
@@ -62,9 +62,9 @@ fn split_string_by_width(s : String, width : Int) -> String {
 ///|
 /// Insert a vertical panel with text split to fit a certain width.
 pub fn Panel::vertical_with_width(
-  col : Int,
+  col : Int32,
   text : String,
-  width : Int,
+  width : Int32,
 ) -> PanelConfig {
   let split_text = split_string_by_width(text, width)
   { index: col, text: split_text, is_horizontal: false, }
@@ -73,7 +73,7 @@ pub fn Panel::vertical_with_width(
 ///|
 fn Table::apply_horizontal_panel(
   self : Table,
-  row : Int,
+  row : Int32,
   text : String,
 ) -> Unit {
   let count_rows = self.rows.length()
@@ -104,7 +104,11 @@ fn Table::apply_horizontal_panel(
 }
 
 ///|
-fn Table::apply_vertical_panel(self : Table, col : Int, text : String) -> Unit {
+fn Table::apply_vertical_panel(
+  self : Table,
+  col : Int32,
+  text : String,
+) -> Unit {
   let count_rows = self.rows.length()
   let count_cols = if count_rows > 0 { self.rows[0].length() } else { 0 }
   // Bounds check

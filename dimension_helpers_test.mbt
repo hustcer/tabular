@@ -1,9 +1,9 @@
 ///|
 fn[P : @tabular.ResizeSelector] priority_trace(
   priority : P,
-  minimums : Array[Int],
-  initial : Array[Int],
-) -> Array[Int] {
+  minimums : Array[Int32],
+  initial : Array[Int32],
+) -> Array[Int32] {
   let values = initial.copy()
   Array::makei(30, _ => {
     match @tabular.ResizeSelector::select(priority, minimums, values) {
@@ -19,7 +19,7 @@ fn[P : @tabular.ResizeSelector] priority_trace(
 }
 
 ///|
-fn measure_dimensions(table : @tabular.Table) -> Array[Int] {
+fn measure_dimensions(table : @tabular.Table) -> Array[Int32] {
   [
     @tabular.Measurement::measure(
       @tabular.Max::new(),

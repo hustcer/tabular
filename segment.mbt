@@ -49,16 +49,16 @@ pub fn[M] Width::wrap(width : M) -> Wrap[M, PriorityRoundRobin] {
 
 ///|
 pub fn Width::wrap_with(
-  width : Int,
+  width : Int32,
   placeholder : String,
-) -> Wrap[Int, PriorityRoundRobin] {
+) -> Wrap[Int32, PriorityRoundRobin] {
   { ..Wrap::new(width), placeholder, }
 }
 
 ///|
 pub fn[M] Width::truncate(
   width : M,
-  suffix? : String = "",
+  suffix~ : String = "",
 ) -> Truncate[M, PriorityRoundRobin] {
   Truncate::new(width).suffix(suffix)
 }
@@ -89,7 +89,9 @@ pub fn Format::content(transform : (String) -> String) -> Format {
 }
 
 ///|
-pub fn Format::positioned(transform : (String, Int, Int) -> String) -> Format {
+pub fn Format::positioned(
+  transform : (String, Int32, Int32) -> String,
+) -> Format {
   Positioned(transform, false)
 }
 
@@ -104,7 +106,7 @@ pub fn Format::multiline(self : Format) -> Format {
 }
 
 ///|
-pub fn Rows::new(start : Int, end_ : Int) -> Rows {
+pub fn Rows::new(start : Int32, end_ : Int32) -> Rows {
   { start, end_, skip_n: 0, step_n: 1, exclude: None, predicate: None, }
 }
 
@@ -114,12 +116,12 @@ pub fn Rows::first() -> Rows {
 }
 
 ///|
-pub fn Rows::one(index : Int) -> Rows {
+pub fn Rows::one(index : Int32) -> Rows {
   Rows::new(index, index + 1)
 }
 
 ///|
-pub fn Rows::first_offset(offset : Int) -> Rows {
+pub fn Rows::first_offset(offset : Int32) -> Rows {
   Rows::one(offset)
 }
 
@@ -129,7 +131,7 @@ pub fn Rows::last() -> Rows {
 }
 
 ///|
-pub fn Rows::last_offset(offset : Int) -> Rows {
+pub fn Rows::last_offset(offset : Int32) -> Rows {
   Rows::new(-2 - offset, 0)
 }
 
@@ -191,7 +193,7 @@ pub fn Rows::not_cell(self : Rows, cell : Cell) -> Segment {
 }
 
 ///|
-pub fn Rows::skip(self : Rows, count : Int) -> Rows {
+pub fn Rows::skip(self : Rows, count : Int32) -> Rows {
   {
     start: self.start,
     end_: self.end_,
@@ -203,7 +205,7 @@ pub fn Rows::skip(self : Rows, count : Int) -> Rows {
 }
 
 ///|
-pub fn Rows::step_by(self : Rows, step : Int) -> Rows {
+pub fn Rows::step_by(self : Rows, step : Int32) -> Rows {
   {
     start: self.start,
     end_: self.end_,
@@ -231,7 +233,7 @@ pub fn Rows::filter(self : Rows, predicate : (Entity) -> Bool) -> Rows {
 }
 
 ///|
-pub fn Cols::new(start : Int, end_ : Int) -> Cols {
+pub fn Cols::new(start : Int32, end_ : Int32) -> Cols {
   { start, end_, skip_n: 0, step_n: 1, exclude: None, predicate: None, }
 }
 
@@ -241,12 +243,12 @@ pub fn Cols::first() -> Cols {
 }
 
 ///|
-pub fn Cols::one(index : Int) -> Cols {
+pub fn Cols::one(index : Int32) -> Cols {
   Cols::new(index, index + 1)
 }
 
 ///|
-pub fn Cols::first_offset(offset : Int) -> Cols {
+pub fn Cols::first_offset(offset : Int32) -> Cols {
   Cols::one(offset)
 }
 
@@ -256,7 +258,7 @@ pub fn Cols::last() -> Cols {
 }
 
 ///|
-pub fn Cols::last_offset(offset : Int) -> Cols {
+pub fn Cols::last_offset(offset : Int32) -> Cols {
   Cols::new(-2 - offset, 0)
 }
 
@@ -318,7 +320,7 @@ pub fn Cols::not_cell(self : Cols, cell : Cell) -> Segment {
 }
 
 ///|
-pub fn Cols::skip(self : Cols, count : Int) -> Cols {
+pub fn Cols::skip(self : Cols, count : Int32) -> Cols {
   {
     start: self.start,
     end_: self.end_,
@@ -330,7 +332,7 @@ pub fn Cols::skip(self : Cols, count : Int) -> Cols {
 }
 
 ///|
-pub fn Cols::step_by(self : Cols, step : Int) -> Cols {
+pub fn Cols::step_by(self : Cols, step : Int32) -> Cols {
   {
     start: self.start,
     end_: self.end_,
@@ -363,7 +365,7 @@ pub fn Segment::all() -> Segment {
 }
 
 ///|
-pub fn Cell::new(row : Int, col : Int) -> Cell {
+pub fn Cell::new(row : Int32, col : Int32) -> Cell {
   { row, col, }
 }
 
@@ -394,10 +396,10 @@ pub fn Cell::inverse(self : Cell) -> Segment {
 
 ///|
 pub fn Segment::new(
-  row_start : Int,
-  row_end : Int,
-  col_start : Int,
-  col_end : Int,
+  row_start : Int32,
+  row_end : Int32,
+  col_start : Int32,
+  col_end : Int32,
 ) -> Segment {
   { kind: Range(row_start, row_end, col_start, col_end), skip_n: 0, step_n: 1, }
 }
@@ -438,12 +440,12 @@ pub fn Segment::not_cell(self : Segment, cell : Cell) -> Segment {
 }
 
 ///|
-pub fn Segment::skip(self : Segment, count : Int) -> Segment {
+pub fn Segment::skip(self : Segment, count : Int32) -> Segment {
   { ..self, skip_n: count, }
 }
 
 ///|
-pub fn Segment::step_by(self : Segment, step : Int) -> Segment {
+pub fn Segment::step_by(self : Segment, step : Int32) -> Segment {
   { ..self, step_n: if step <= 0 { 1 } else { step }, }
 }
 
@@ -478,27 +480,27 @@ pub fn[H : HeightOption] Setting::height(height : H) -> Setting {
 }
 
 ///|
-pub fn Span::col(size : Int) -> Setting {
+pub fn Span::col(size : Int32) -> Setting {
   SpanCol(size)
 }
 
 ///|
-pub fn Span::row(size : Int) -> Setting {
+pub fn Span::row(size : Int32) -> Setting {
   SpanRow(size)
 }
 
 ///|
 pub fn Padding::new(
-  left : Int,
-  right : Int,
-  top : Int,
-  bottom : Int,
+  left : Int32,
+  right : Int32,
+  top : Int32,
+  bottom : Int32,
 ) -> Padding {
   {
-    left: Int::max(0, left),
-    right: Int::max(0, right),
-    top: Int::max(0, top),
-    bottom: Int::max(0, bottom),
+    left: Int32::max(0, left),
+    right: Int32::max(0, right),
+    top: Int32::max(0, top),
+    bottom: Int32::max(0, bottom),
     fills: @papergrid.Sides::filled(' '),
   }
 }

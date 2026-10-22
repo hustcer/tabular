@@ -89,8 +89,8 @@ test "custom stateless selectors retain the default fresh implementation" {
 
 ///|
 struct ConfiguredResizeSelector {
-  start : Int
-  mut cursor : Int
+  start : Int32
+  mut cursor : Int32
 }
 
 ///|

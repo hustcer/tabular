@@ -108,7 +108,7 @@ pub fn Style::horizontal_lines(self : Style) -> @papergrid.HorizontalLines {
 ///|
 pub fn Style::custom_horizontal_lines(
   self : Style,
-) -> Array[(Int, @papergrid.HorizontalLine)] {
+) -> Array[(Int32, @papergrid.HorizontalLine)] {
   self.custom_horizontal_lines
 }
 
@@ -125,9 +125,9 @@ pub fn HorizontalLine::filled(ch : Char) -> HorizontalLine {
 ///|
 pub fn HorizontalLine::full(
   main : Char,
-  left? : Char = main,
-  intersection? : Char = main,
-  right? : Char = main,
+  left~ : Char = main,
+  intersection~ : Char = main,
+  right~ : Char = main,
 ) -> HorizontalLine {
   { line: @papergrid.HorizontalLine::full(main, left, intersection, right), }
 }
@@ -286,7 +286,7 @@ pub fn Style::remove_vertical(self : Style) -> Style {
 ///|
 pub fn Style::horizontals(
   self : Style,
-  lines : Array[(Int, HorizontalLine)],
+  lines : Array[(Int32, HorizontalLine)],
 ) -> Style {
   { ..self, custom_horizontal_lines: lines.map(line => (line.0, line.1.line)), }
 }

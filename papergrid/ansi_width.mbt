@@ -1,7 +1,7 @@
 ///|
 // Ported from tabled and ansi-str. See THIRD_PARTY_NOTICES.md.
 // Positions are Unicode scalar counts; all cut points are character boundaries.
-fn ansi_cut(text : String, lower : Int, upper : Int?) -> String {
+fn ansi_cut(text : String, lower : Int32, upper : Int32?) -> String {
   let state = SgrState::new()
   let out = StringBuilder()
   let mut index = 0
@@ -14,7 +14,7 @@ fn ansi_cut(text : String, lower : Int, upper : Int?) -> String {
           index = end_index
           continue
         }
-        let start = Int::max(0, lower - index)
+        let start = Int32::max(0, lower - index)
         let end_ = match upper {
           Some(limit) if limit >= index && limit < end_index => limit - index
           _ => chars.length()
@@ -88,7 +88,7 @@ fn link_boundaries(url : String?) -> (String, String) {
 }
 
 ///|
-fn split_at_width(text : String, limit : Int) -> (Int, Int, Bool) {
+fn split_at_width(text : String, limit : Int32) -> (Int32, Int32, Bool) {
   let mut length = 0
   let mut width = 0
   for ch in text {
@@ -100,7 +100,7 @@ fn split_at_width(text : String, limit : Int) -> (Int, Int, Bool) {
       length += 1
       continue
     }
-    let size = Int::max(1, char_display_width(ch))
+    let size = Int32::max(1, char_display_width(ch))
     if width + size > limit {
       return (length, width, true)
     }
@@ -122,8 +122,8 @@ fn split_at_width(text : String, limit : Int) -> (Int, Int, Bool) {
 ///   )
 /// }
 /// ```
-pub fn cut_str(text : String, width : Int) -> String {
-  let width = Int::max(0, width)
+pub fn cut_str(text : String, width : Int32) -> String {
+  let width = Int32::max(0, width)
   let (cleaned, url) = strip_osc(text)
   let plain = strip_ansi(cleaned)
   let (length, used, partial) = split_at_width(plain, width)
@@ -153,9 +153,9 @@ pub fn cut_str(text : String, width : Int) -> String {
 /// ```
 pub fn wrap_text(
   text : String,
-  width : Int,
-  placeholder? : String = "�",
-  keep_words? : Bool = false,
+  width : Int32,
+  placeholder~ : String = "�",
+  keep_words~ : Bool = false,
 ) -> String {
   guard width > 0 && !text.is_empty() else { return "" }
   let (cleaned, url) = strip_osc(text)
@@ -169,10 +169,10 @@ pub fn wrap_text(
 ///|
 fn wrap_basic(
   cleaned : String,
-  width : Int,
+  width : Int32,
   line_prefix : String,
   line_suffix : String,
-  placeholder? : String = "�",
+  placeholder~ : String = "�",
 ) -> String {
   guard width > 0 && !cleaned.is_empty() else { return "" }
   let out = StringBuilder()
@@ -202,7 +202,7 @@ fn wrap_basic(
             used = 0
             continue
           }
-          let size = Int::max(1, char_display_width(ch))
+          let size = Int32::max(1, char_display_width(ch))
           if used + size <= width {
             out.write_char(ch)
             used += size

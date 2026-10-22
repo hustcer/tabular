@@ -8,7 +8,7 @@ test "indent sides support constructors conversion map and ordered fold" {
   assert_true(@tabular.Indent::default().is_empty())
   let empty : @tabular.Sides[@tabular.Indent] = @tabular.Sides::default()
   assert_eq(empty, @tabular.Sides::filled(@tabular.Indent::zero()))
-  let unset : @tabular.Sides[Int?] = @tabular.Sides::filled(None)
+  let unset : @tabular.Sides[Int32?] = @tabular.Sides::filled(None)
   assert_true(unset.is_empty())
   assert_false(
     @tabular.Sides::new(left=None, right=Some(0), top=None, bottom=None).is_empty(),

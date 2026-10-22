@@ -18,8 +18,8 @@ pub fn Merge::vertical() -> Merge {
 fn merge_horizontal(
   rows : Array[Array[String]],
   config : @papergrid.SpannedConfig,
-  count_rows : Int,
-  count_cols : Int,
+  count_rows : Int32,
+  count_cols : Int32,
 ) -> Unit {
   for row in 0..<count_rows {
     let mut repeat_length = 0
@@ -75,8 +75,8 @@ fn merge_horizontal(
 fn merge_vertical(
   rows : Array[Array[String]],
   config : @papergrid.SpannedConfig,
-  count_rows : Int,
-  count_cols : Int,
+  count_rows : Int32,
+  count_cols : Int32,
 ) -> Unit {
   for col in 0..<count_cols {
     let mut repeat_length = 0

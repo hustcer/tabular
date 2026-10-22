@@ -76,12 +76,12 @@ pub fn[M, P, Q] Truncate::priority(
 }
 
 ///|
-pub fn Truncate::truncate(text : String, width : Int) -> String {
+pub fn Truncate::truncate(text : String, width : Int32) -> String {
   @papergrid.cut_str(text, width)
 }
 
 ///|
-pub impl[P] WidthOption for Truncate[Int, P] with fn to_mode(self) {
+pub impl[P] WidthOption for Truncate[Int32, P] with fn to_mode(self) {
   @papergrid.WidthMode::truncate(self.width, self.suffix)
 }
 
@@ -168,8 +168,8 @@ pub impl[M : Measurement, P : ResizeSelector] TableOption for Truncate[M, P] wit
 fn truncation_suffix(
   suffix : String,
   limit : SuffixLimit,
-  width : Int,
-) -> (String, Int) {
+  width : Int32,
+) -> (String, Int32) {
   let size = @papergrid.get_line_width(suffix)
   if width > size {
     return (suffix, width - size)
@@ -184,8 +184,8 @@ fn truncation_suffix(
 ///|
 fn truncate_content(
   text : String,
-  width : Int,
-  total : Int,
+  width : Int32,
+  total : Int32,
   suffix : String,
   color : Bool,
   lines : Bool,

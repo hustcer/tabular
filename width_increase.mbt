@@ -63,7 +63,7 @@ pub impl[M : Measurement, P] CellOption for MinWidth[M, P] with fn change(
       .map(line => {
         line +
         String::make(
-          Int::max(0, width - @papergrid.get_line_width(line)),
+          Int32::max(0, width - @papergrid.get_line_width(line)),
           self.fill,
         )
       })
@@ -141,26 +141,26 @@ pub impl[M : Measurement] TableOption for UniformWidth[M] with fn change(
 
 ///|
 pub struct WidthList {
-  widths : Array[Int]
+  widths : Array[Int32]
 }
 
 ///|
-pub fn WidthList::new(widths : Array[Int]) -> WidthList {
+pub fn WidthList::new(widths : Array[Int32]) -> WidthList {
   { widths: widths.copy(), }
 }
 
 ///|
-pub fn WidthList::from_array(widths : Array[Int]) -> WidthList {
+pub fn WidthList::from_array(widths : Array[Int32]) -> WidthList {
   WidthList::new(widths)
 }
 
 ///|
-pub fn WidthList::from_iter(widths : Iter[Int]) -> WidthList {
+pub fn WidthList::from_iter(widths : Iter[Int32]) -> WidthList {
   WidthList::new(widths.to_array())
 }
 
 ///|
-pub fn Width::list(widths : Array[Int]) -> WidthList {
+pub fn Width::list(widths : Array[Int32]) -> WidthList {
   WidthList::new(widths)
 }
 

@@ -1,7 +1,7 @@
 ///|
 pub struct IterRecords {
   rows : Array[Array[String]]
-  count_cols : Int
+  count_cols : Int32
 }
 
 ///|
@@ -12,20 +12,20 @@ pub fn IterRecords::new(rows : Array[Array[String]]) -> IterRecords {
 }
 
 ///|
-pub fn IterRecords::count_rows(self : IterRecords) -> Int {
+pub fn IterRecords::count_rows(self : IterRecords) -> Int32 {
   self.rows.length()
 }
 
 ///|
-pub fn IterRecords::count_cols(self : IterRecords) -> Int {
+pub fn IterRecords::count_cols(self : IterRecords) -> Int32 {
   self.count_cols
 }
 
 ///|
 pub fn IterRecords::get_cell(
   self : IterRecords,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> String {
   if row < self.rows.length() && col < self.rows[row].length() {
     self.rows[row][col]

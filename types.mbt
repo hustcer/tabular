@@ -2,7 +2,7 @@
 pub struct Style {
   borders : @papergrid.Borders
   horizontal_lines : @papergrid.HorizontalLines
-  custom_horizontal_lines : Array[(Int, @papergrid.HorizontalLine)]
+  custom_horizontal_lines : Array[(Int32, @papergrid.HorizontalLine)]
 }
 
 ///|
@@ -30,33 +30,33 @@ pub enum Format {
   Surround(String, String, Bool)
   Value(String, Bool)
   Content((String) -> String, Bool)
-  Positioned((String, Int, Int) -> String, Bool)
+  Positioned((String, Int32, Int32) -> String, Bool)
 }
 
 ///|
 pub struct Rows {
-  start : Int
-  end_ : Int
-  skip_n : Int
-  step_n : Int
+  start : Int32
+  end_ : Int32
+  skip_n : Int32
+  step_n : Int32
   exclude : Rows?
   predicate : ((Entity) -> Bool)?
 }
 
 ///|
 pub struct Cols {
-  start : Int
-  end_ : Int
-  skip_n : Int
-  step_n : Int
+  start : Int32
+  end_ : Int32
+  skip_n : Int32
+  step_n : Int32
   exclude : Cols?
   predicate : ((Entity) -> Bool)?
 }
 
 ///|
 pub struct Cell {
-  row : Int
-  col : Int
+  row : Int32
+  col : Int32
 }
 
 ///|
@@ -70,7 +70,7 @@ pub using @papergrid {type Entity}
 ///|
 pub enum SegmentKind {
   All
-  Range(Int, Int, Int, Int)
+  Range(Int32, Int32, Int32, Int32)
   RowsOnly(Rows)
   ColsOnly(Cols)
   CellOnly(Cell)
@@ -85,8 +85,8 @@ pub enum SegmentKind {
 ///|
 pub struct Segment {
   kind : SegmentKind
-  skip_n : Int
-  step_n : Int
+  skip_n : Int32
+  step_n : Int32
 }
 
 ///|
@@ -97,16 +97,16 @@ pub enum Setting {
   W(@papergrid.WidthMode)
   H(@papergrid.HeightMode)
   Fmt(Format)
-  SpanCol(Int)
-  SpanRow(Int)
+  SpanCol(Int32)
+  SpanRow(Int32)
 }
 
 ///|
 pub struct Padding {
-  left : Int
-  right : Int
-  top : Int
-  bottom : Int
+  left : Int32
+  right : Int32
+  top : Int32
+  bottom : Int32
   fills : @papergrid.Sides[Char]
 } derive(Eq, Compare, Debug)
 

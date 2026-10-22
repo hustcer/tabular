@@ -1,5 +1,5 @@
 ///|
-fn upstream_wrap_words(text : String, width : Int) -> String {
+fn upstream_wrap_words(text : String, width : Int32) -> String {
   wrap_words(text, width, "", "")
 }
 

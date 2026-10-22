@@ -43,12 +43,12 @@ pub fn[M, P, Q] Wrap::priority(self : Wrap[M, P], priority : Q) -> Wrap[M, Q] {
 }
 
 ///|
-pub fn Wrap::wrap(text : String, width : Int, keep_words~ : Bool) -> String {
+pub fn Wrap::wrap(text : String, width : Int32, keep_words~ : Bool) -> String {
   @papergrid.wrap_text(text, width, keep_words~)
 }
 
 ///|
-pub impl[P] WidthOption for Wrap[Int, P] with fn to_mode(self) {
+pub impl[P] WidthOption for Wrap[Int32, P] with fn to_mode(self) {
   @papergrid.WidthMode::wrap_with(self.width, self.placeholder)
 }
 

@@ -228,7 +228,7 @@ test "duplicate rectangular segment restarts per cell" {
 
 ///|
 priv struct CustomSelection {
-  groups : Array[Array[(Int, Int)]]
+  groups : Array[Array[(Int32, Int32)]]
 }
 
 ///|

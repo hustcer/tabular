@@ -1,15 +1,15 @@
 ///|
 pub enum WidthMode {
   None
-  Wrap(Int, String)
-  Truncate(Int, String)
+  Wrap(Int32, String)
+  Truncate(Int32, String)
 }
 
 ///|
 pub enum HeightMode {
   None
-  Increase(Int)
-  Limit(Int)
+  Increase(Int32)
+  Limit(Int32)
 }
 
 ///|
@@ -18,17 +18,17 @@ pub fn WidthMode::none() -> WidthMode {
 }
 
 ///|
-pub fn WidthMode::wrap(width : Int) -> WidthMode {
+pub fn WidthMode::wrap(width : Int32) -> WidthMode {
   Wrap(width, "�")
 }
 
 ///|
-pub fn WidthMode::wrap_with(width : Int, placeholder : String) -> WidthMode {
+pub fn WidthMode::wrap_with(width : Int32, placeholder : String) -> WidthMode {
   Wrap(width, placeholder)
 }
 
 ///|
-pub fn WidthMode::truncate(width : Int, suffix : String) -> WidthMode {
+pub fn WidthMode::truncate(width : Int32, suffix : String) -> WidthMode {
   Truncate(width, suffix)
 }
 
@@ -38,12 +38,12 @@ pub fn HeightMode::none() -> HeightMode {
 }
 
 ///|
-pub fn HeightMode::increase(size : Int) -> HeightMode {
+pub fn HeightMode::increase(size : Int32) -> HeightMode {
   Increase(size)
 }
 
 ///|
-pub fn HeightMode::limit(size : Int) -> HeightMode {
+pub fn HeightMode::limit(size : Int32) -> HeightMode {
   Limit(size)
 }
 
@@ -58,12 +58,12 @@ pub fn split_lines(content : String) -> Array[String] {
 }
 
 ///|
-fn char_display_width(ch : Char) -> Int {
+fn char_display_width(ch : Char) -> Int32 {
   get_char_width(ch)
 }
 
 ///|
-fn string_display_width(line : String) -> Int {
+fn string_display_width(line : String) -> Int32 {
   let mut width = 0
   for token in ansi_tokens(line) {
     if token.kind is Text {
@@ -74,14 +74,14 @@ fn string_display_width(line : String) -> Int {
 }
 
 ///|
-fn take_prefix_by_width(line : String, width : Int) -> String {
+fn take_prefix_by_width(line : String, width : Int32) -> String {
   cut_str(line, width)
 }
 
 ///|
 fn wrap_lines(
   content : String,
-  width : Int,
+  width : Int32,
   placeholder : String,
 ) -> Array[String] {
   if width <= 0 {

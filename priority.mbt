@@ -30,7 +30,7 @@
 /// }
 /// ```
 pub(open) trait ResizeSelector {
-  fn select(Self, Array[Int], Array[Int]) -> Int?
+  fn select(Self, Array[Int32], Array[Int32]) -> Int32?
   fn fresh(Self) -> &ResizeSelector = _
 }
 
@@ -55,7 +55,7 @@ pub(all) enum TieBreak {
 /// Round-robin selection retains its next index. Zero sizes are skipped unless
 /// a negative minimum explicitly makes them eligible for growth.
 pub struct PriorityRoundRobin {
-  priv mut index : Int
+  priv mut index : Int32
 } derive(Eq, Debug)
 
 ///|
@@ -197,12 +197,12 @@ pub fn PriorityMax::prefer_last() -> PriorityMax {
 
 ///|
 fn select_extreme(
-  minimums : Array[Int],
-  sizes : Array[Int],
+  minimums : Array[Int32],
+  sizes : Array[Int32],
   tie_break : TieBreak,
   maximum : Bool,
-) -> Int? {
-  let mut chosen : Int? = None
+) -> Int32? {
+  let mut chosen : Int32? = None
   for index in 0..<sizes.length() {
     if !minimums.is_empty() && sizes[index] <= minimums.get(index).unwrap_or(0) {
       continue

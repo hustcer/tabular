@@ -175,7 +175,7 @@ pub fn Table::correct_borders(self : Table) -> Table {
 
 ///|
 /// Create a shadow with default direction (bottom-right) and default fill '▒'.
-pub fn Shadow::new(size : Int) -> Shadow {
+pub fn Shadow::new(size : Int32) -> Shadow {
   {
     size,
     offset: 1,
@@ -252,9 +252,9 @@ pub fn Highlight::with_border(
 ///|
 fn resolve_target_to_cells(
   target : HighlightTarget,
-  count_rows : Int,
-  count_cols : Int,
-) -> Array[(Int, Int)] {
+  count_rows : Int32,
+  count_cols : Int32,
+) -> Array[(Int32, Int32)] {
   match target {
     HCell(cell) =>
       if cell.row >= 0 &&
@@ -288,7 +288,7 @@ fn resolve_target_to_cells(
 }
 
 ///|
-fn is_cell_connected(p1 : (Int, Int), p2 : (Int, Int)) -> Bool {
+fn is_cell_connected(p1 : (Int32, Int32), p2 : (Int32, Int32)) -> Bool {
   if p1.0 == p2.0 {
     // same row: check left/right adjacency
     if p1.1 + 1 == p2.1 || p2.1 + 1 == p1.1 {
@@ -305,8 +305,10 @@ fn is_cell_connected(p1 : (Int, Int), p2 : (Int, Int)) -> Bool {
 }
 
 ///|
-fn split_segments(cells : Array[(Int, Int)]) -> Array[Array[(Int, Int)]] {
-  let segments : Array[Array[(Int, Int)]] = []
+fn split_segments(
+  cells : Array[(Int32, Int32)],
+) -> Array[Array[(Int32, Int32)]] {
+  let segments : Array[Array[(Int32, Int32)]] = []
   cells.each(cell => {
     let mut found_index = -1
     for i in 0..<segments.length() {
@@ -328,7 +330,7 @@ fn split_segments(cells : Array[(Int, Int)]) -> Array[Array[(Int, Int)]] {
     }
   })
   // Merge segments that are connected to each other
-  let result : Array[Array[(Int, Int)]] = []
+  let result : Array[Array[(Int32, Int32)]] = []
   while !segments.is_empty() {
     let segment = segments.remove(0)
     let mut i = 0
@@ -358,14 +360,14 @@ fn split_segments(cells : Array[(Int, Int)]) -> Array[Array[(Int, Int)]] {
 }
 
 ///|
-fn sector_contains(sector : Array[(Int, Int)], p : (Int, Int)) -> Bool {
+fn sector_contains(sector : Array[(Int32, Int32)], p : (Int32, Int32)) -> Bool {
   sector.contains(p)
 }
 
 ///|
 fn build_highlight_cell_border(
-  sector : Array[(Int, Int)],
-  p : (Int, Int),
+  sector : Array[(Int32, Int32)],
+  p : (Int32, Int32),
   border : @papergrid.CellBorder,
 ) -> @papergrid.CellBorder {
   let has_top = p.0 > 0 && sector_contains(sector, (p.0 - 1, p.1))
@@ -480,8 +482,8 @@ pub fn Table::highlight(self : Table, highlight : Highlight) -> Table {
 
 ///|
 pub struct Shadow {
-  size : Int
-  offset : Int
+  size : Int32
+  offset : Int32
   fill : Char
   top : Bool
   bottom : Bool
@@ -495,7 +497,7 @@ pub fn Shadow::set_fill(self : Shadow, c : Char) -> Shadow {
 }
 
 ///|
-pub fn Shadow::set_offset(self : Shadow, offset : Int) -> Shadow {
+pub fn Shadow::set_offset(self : Shadow, offset : Int32) -> Shadow {
   { ..self, offset, }
 }
 

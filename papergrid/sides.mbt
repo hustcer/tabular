@@ -2,16 +2,16 @@
 /// A character repeated to occupy an inner or outer indent.
 pub(all) struct Indent {
   fill : Char
-  size : Int
+  size : Int32
 } derive(Eq, Compare, Debug, Hash)
 
 ///|
-pub fn Indent::new(size : Int, fill : Char) -> Indent {
-  { size: Int::max(0, size), fill, }
+pub fn Indent::new(size : Int32, fill : Char) -> Indent {
+  { size: Int32::max(0, size), fill, }
 }
 
 ///|
-pub fn Indent::spaced(size : Int) -> Indent {
+pub fn Indent::spaced(size : Int32) -> Indent {
   Indent::new(size, ' ')
 }
 
@@ -95,12 +95,12 @@ pub fn[T] Sides::is_empty(self : Sides[T?]) -> Bool {
 ///|
 /// An offset from the start or end of an axis.
 pub(all) enum Offset {
-  Start(Int)
-  End(Int)
+  Start(Int32)
+  End(Int32)
 } derive(Eq, Compare, Debug, Hash)
 
 ///|
-pub fn Offset::from_int(value : Int) -> Offset {
+pub fn Offset::from_int(value : Int32) -> Offset {
   if value > 0 {
     Start(value)
   } else {
@@ -109,10 +109,10 @@ pub fn Offset::from_int(value : Int) -> Offset {
 }
 
 ///|
-fn Offset::signed(self : Offset) -> Int {
+fn Offset::signed(self : Offset) -> Int32 {
   match self {
-    Start(value) => Int::max(0, value)
-    End(value) => -Int::max(0, value)
+    Start(value) => Int32::max(0, value)
+    End(value) => -Int32::max(0, value)
   }
 }
 

@@ -1,9 +1,9 @@
 ///|
 enum Scope {
-  RowRange(Int, Int)
-  ColRange(Int, Int)
+  RowRange(Int32, Int32)
+  ColRange(Int32, Int32)
   All
-  Cell(Int, Int)
+  Cell(Int32, Int32)
 }
 
 ///|
@@ -182,49 +182,49 @@ pub fn CellBorder::filled(ch : Char) -> CellBorder {
 ///|
 pub struct SpannedConfig {
   mut borders : Borders
-  mut padding_left : Int
-  mut padding_right : Int
-  mut padding_top : Int
-  mut padding_bottom : Int
+  mut padding_left : Int32
+  mut padding_right : Int32
+  mut padding_top : Int32
+  mut padding_bottom : Int32
   mut align : HAlign
   mut valign : VAlign
   mut width_mode : WidthMode
   mut height_mode : HeightMode
   mut horizontal_lines : HorizontalLines
-  custom_horizontal_lines : Array[(Int, HorizontalLine)]
+  custom_horizontal_lines : Array[(Int32, HorizontalLine)]
   width_rules : Array[(Scope, WidthMode)]
   height_rules : Array[(Scope, HeightMode)]
   align_rules : Array[(Scope, HAlign)]
   valign_rules : Array[(Scope, VAlign)]
-  padding_rules : Array[(Scope, Int, Int, Int, Int)]
+  padding_rules : Array[(Scope, Int32, Int32, Int32, Int32)]
   priv padding_fills : Array[(Scope, Sides[Char])]
   priv padding_colors : Array[(Scope, Sides[ANSIBuf?])]
   priv mut margin_colors : Sides[ANSIBuf?]
   priv mut margin_offsets : Sides[Offset]
   priv formatting_rules : Array[(Scope, FormatChange)]
-  col_spans : Array[(Int, Int, Int)]
-  row_spans : Array[(Int, Int, Int)]
-  span_sources : Array[(Int, Int, Int, Int)]
+  col_spans : Array[(Int32, Int32, Int32)]
+  row_spans : Array[(Int32, Int32, Int32)]
+  span_sources : Array[(Int32, Int32, Int32, Int32)]
   // Per-position border overrides for Highlight
   // (row_boundary, col, char) — horizontal fill overrides
-  border_horizontal : Array[(Int, Int, Char)]
+  border_horizontal : Array[(Int32, Int32, Char)]
   // (row, col_boundary, char) — vertical fill overrides
-  border_vertical : Array[(Int, Int, Char)]
+  border_vertical : Array[(Int32, Int32, Char)]
   // (row_boundary, col_boundary, char) — intersection/corner overrides
-  border_intersection : Array[(Int, Int, Char)]
+  border_intersection : Array[(Int32, Int32, Char)]
   // Margin: per-side size, fill char, and offset
-  mut margin_top : Int
-  mut margin_bottom : Int
-  mut margin_left : Int
-  mut margin_right : Int
+  mut margin_top : Int32
+  mut margin_bottom : Int32
+  mut margin_left : Int32
+  mut margin_right : Int32
   mut margin_fill_top : Char
   mut margin_fill_bottom : Char
   mut margin_fill_left : Char
   mut margin_fill_right : Char
-  mut margin_offset_top : Int
-  mut margin_offset_bottom : Int
-  mut margin_offset_left : Int
-  mut margin_offset_right : Int
+  mut margin_offset_top : Int32
+  mut margin_offset_bottom : Int32
+  mut margin_offset_left : Int32
+  mut margin_offset_right : Int32
 }
 
 ///|
@@ -288,10 +288,10 @@ pub fn SpannedConfig::borders(self : SpannedConfig) -> Borders {
 ///|
 pub fn SpannedConfig::set_padding(
   self : SpannedConfig,
-  left : Int,
-  right : Int,
-  top : Int,
-  bottom : Int,
+  left : Int32,
+  right : Int32,
+  top : Int32,
+  bottom : Int32,
 ) -> Unit {
   self.padding_left = left
   self.padding_right = right
@@ -301,22 +301,22 @@ pub fn SpannedConfig::set_padding(
 }
 
 ///|
-pub fn SpannedConfig::padding_left(self : SpannedConfig) -> Int {
+pub fn SpannedConfig::padding_left(self : SpannedConfig) -> Int32 {
   self.padding_left
 }
 
 ///|
-pub fn SpannedConfig::padding_right(self : SpannedConfig) -> Int {
+pub fn SpannedConfig::padding_right(self : SpannedConfig) -> Int32 {
   self.padding_right
 }
 
 ///|
-pub fn SpannedConfig::padding_top(self : SpannedConfig) -> Int {
+pub fn SpannedConfig::padding_top(self : SpannedConfig) -> Int32 {
   self.padding_top
 }
 
 ///|
-pub fn SpannedConfig::padding_bottom(self : SpannedConfig) -> Int {
+pub fn SpannedConfig::padding_bottom(self : SpannedConfig) -> Int32 {
   self.padding_bottom
 }
 
@@ -356,8 +356,8 @@ pub fn SpannedConfig::width_mode(self : SpannedConfig) -> WidthMode {
 ///|
 pub fn SpannedConfig::set_width_mode_for_rows(
   self : SpannedConfig,
-  start : Int,
-  end : Int,
+  start : Int32,
+  end : Int32,
   mode : WidthMode,
 ) -> Unit {
   self.width_rules.push((RowRange(start, end), mode))
@@ -366,8 +366,8 @@ pub fn SpannedConfig::set_width_mode_for_rows(
 ///|
 pub fn SpannedConfig::set_width_mode_for_cols(
   self : SpannedConfig,
-  start : Int,
-  end : Int,
+  start : Int32,
+  end : Int32,
   mode : WidthMode,
 ) -> Unit {
   self.width_rules.push((ColRange(start, end), mode))
@@ -384,8 +384,8 @@ pub fn SpannedConfig::set_width_mode_for_all(
 ///|
 pub fn SpannedConfig::set_width_mode_for_cell(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
   mode : WidthMode,
 ) -> Unit {
   self.width_rules.push((Cell(row, col), mode))
@@ -394,8 +394,8 @@ pub fn SpannedConfig::set_width_mode_for_cell(
 ///|
 pub fn SpannedConfig::width_mode_at(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> WidthMode {
   let mut value = self.width_mode
   self.width_rules.each(rule => {
@@ -422,8 +422,8 @@ pub fn SpannedConfig::height_mode(self : SpannedConfig) -> HeightMode {
 ///|
 pub fn SpannedConfig::set_height_mode_for_rows(
   self : SpannedConfig,
-  start : Int,
-  end : Int,
+  start : Int32,
+  end : Int32,
   mode : HeightMode,
 ) -> Unit {
   self.height_rules.push((RowRange(start, end), mode))
@@ -432,8 +432,8 @@ pub fn SpannedConfig::set_height_mode_for_rows(
 ///|
 pub fn SpannedConfig::set_height_mode_for_cols(
   self : SpannedConfig,
-  start : Int,
-  end : Int,
+  start : Int32,
+  end : Int32,
   mode : HeightMode,
 ) -> Unit {
   self.height_rules.push((ColRange(start, end), mode))
@@ -450,8 +450,8 @@ pub fn SpannedConfig::set_height_mode_for_all(
 ///|
 pub fn SpannedConfig::set_height_mode_for_cell(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
   mode : HeightMode,
 ) -> Unit {
   self.height_rules.push((Cell(row, col), mode))
@@ -460,8 +460,8 @@ pub fn SpannedConfig::set_height_mode_for_cell(
 ///|
 pub fn SpannedConfig::height_mode_at(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> HeightMode {
   let mut value = self.height_mode
   self.height_rules.each(rule => {
@@ -488,7 +488,7 @@ pub fn SpannedConfig::horizontal_lines(self : SpannedConfig) -> HorizontalLines 
 ///|
 pub fn SpannedConfig::set_custom_horizontal_lines(
   self : SpannedConfig,
-  lines : Array[(Int, HorizontalLine)],
+  lines : Array[(Int32, HorizontalLine)],
 ) -> Unit {
   self.custom_horizontal_lines.clear()
   lines.each(line => self.custom_horizontal_lines.push(line))
@@ -497,7 +497,7 @@ pub fn SpannedConfig::set_custom_horizontal_lines(
 ///|
 pub fn SpannedConfig::custom_horizontal_line(
   self : SpannedConfig,
-  row : Int,
+  row : Int32,
 ) -> HorizontalLine? {
   let mut index = self.custom_horizontal_lines.length() - 1
   while index >= 0 {
@@ -511,7 +511,7 @@ pub fn SpannedConfig::custom_horizontal_line(
 }
 
 ///|
-fn scope_matches(scope : Scope, row : Int, col : Int) -> Bool {
+fn scope_matches(scope : Scope, row : Int32, col : Int32) -> Bool {
   match scope {
     RowRange(start, end) => row >= start && row < end
     ColRange(start, end) => col >= start && col < end
@@ -523,8 +523,8 @@ fn scope_matches(scope : Scope, row : Int, col : Int) -> Bool {
 ///|
 pub fn SpannedConfig::set_align_for_rows(
   self : SpannedConfig,
-  start : Int,
-  end : Int,
+  start : Int32,
+  end : Int32,
   align : HAlign,
 ) -> Unit {
   self.align_rules.push((RowRange(start, end), align))
@@ -533,8 +533,8 @@ pub fn SpannedConfig::set_align_for_rows(
 ///|
 pub fn SpannedConfig::set_align_for_cols(
   self : SpannedConfig,
-  start : Int,
-  end : Int,
+  start : Int32,
+  end : Int32,
   align : HAlign,
 ) -> Unit {
   self.align_rules.push((ColRange(start, end), align))
@@ -551,8 +551,8 @@ pub fn SpannedConfig::set_align_for_all(
 ///|
 pub fn SpannedConfig::set_align_for_cell(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
   align : HAlign,
 ) -> Unit {
   self.align_rules.push((Cell(row, col), align))
@@ -561,8 +561,8 @@ pub fn SpannedConfig::set_align_for_cell(
 ///|
 pub fn SpannedConfig::align_at(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> HAlign {
   let mut value = self.align
   self.align_rules.each(rule => {
@@ -576,8 +576,8 @@ pub fn SpannedConfig::align_at(
 ///|
 pub fn SpannedConfig::set_valign_for_rows(
   self : SpannedConfig,
-  start : Int,
-  end : Int,
+  start : Int32,
+  end : Int32,
   align : VAlign,
 ) -> Unit {
   self.valign_rules.push((RowRange(start, end), align))
@@ -586,8 +586,8 @@ pub fn SpannedConfig::set_valign_for_rows(
 ///|
 pub fn SpannedConfig::set_valign_for_cols(
   self : SpannedConfig,
-  start : Int,
-  end : Int,
+  start : Int32,
+  end : Int32,
   align : VAlign,
 ) -> Unit {
   self.valign_rules.push((ColRange(start, end), align))
@@ -604,8 +604,8 @@ pub fn SpannedConfig::set_valign_for_all(
 ///|
 pub fn SpannedConfig::set_valign_for_cell(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
   align : VAlign,
 ) -> Unit {
   self.valign_rules.push((Cell(row, col), align))
@@ -614,8 +614,8 @@ pub fn SpannedConfig::set_valign_for_cell(
 ///|
 pub fn SpannedConfig::valign_at(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> VAlign {
   let mut value = self.valign
   self.valign_rules.each(rule => {
@@ -629,12 +629,12 @@ pub fn SpannedConfig::valign_at(
 ///|
 pub fn SpannedConfig::set_padding_for_rows(
   self : SpannedConfig,
-  start : Int,
-  end : Int,
-  left : Int,
-  right : Int,
-  top : Int,
-  bottom : Int,
+  start : Int32,
+  end : Int32,
+  left : Int32,
+  right : Int32,
+  top : Int32,
+  bottom : Int32,
 ) -> Unit {
   self.padding_rules.push((RowRange(start, end), left, right, top, bottom))
   self.padding_fills.push((RowRange(start, end), Sides::filled(' ')))
@@ -643,12 +643,12 @@ pub fn SpannedConfig::set_padding_for_rows(
 ///|
 pub fn SpannedConfig::set_padding_for_cols(
   self : SpannedConfig,
-  start : Int,
-  end : Int,
-  left : Int,
-  right : Int,
-  top : Int,
-  bottom : Int,
+  start : Int32,
+  end : Int32,
+  left : Int32,
+  right : Int32,
+  top : Int32,
+  bottom : Int32,
 ) -> Unit {
   self.padding_rules.push((ColRange(start, end), left, right, top, bottom))
   self.padding_fills.push((ColRange(start, end), Sides::filled(' ')))
@@ -657,10 +657,10 @@ pub fn SpannedConfig::set_padding_for_cols(
 ///|
 pub fn SpannedConfig::set_padding_for_all(
   self : SpannedConfig,
-  left : Int,
-  right : Int,
-  top : Int,
-  bottom : Int,
+  left : Int32,
+  right : Int32,
+  top : Int32,
+  bottom : Int32,
 ) -> Unit {
   self.padding_rules.push((All, left, right, top, bottom))
   self.padding_fills.push((All, Sides::filled(' ')))
@@ -669,12 +669,12 @@ pub fn SpannedConfig::set_padding_for_all(
 ///|
 pub fn SpannedConfig::set_padding_for_cell(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
-  left : Int,
-  right : Int,
-  top : Int,
-  bottom : Int,
+  row : Int32,
+  col : Int32,
+  left : Int32,
+  right : Int32,
+  top : Int32,
+  bottom : Int32,
 ) -> Unit {
   self.padding_rules.push((Cell(row, col), left, right, top, bottom))
   self.padding_fills.push((Cell(row, col), Sides::filled(' ')))
@@ -683,9 +683,9 @@ pub fn SpannedConfig::set_padding_for_cell(
 ///|
 pub fn SpannedConfig::padding_at(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
-) -> (Int, Int, Int, Int) {
+  row : Int32,
+  col : Int32,
+) -> (Int32, Int32, Int32, Int32) {
   let mut left = self.padding_left
   let mut right = self.padding_right
   let mut top = self.padding_top
@@ -704,9 +704,9 @@ pub fn SpannedConfig::padding_at(
 ///|
 pub fn SpannedConfig::set_col_span(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
-  span : Int,
+  row : Int32,
+  col : Int32,
+  span : Int32,
 ) -> Unit {
   let next = []
   self.col_spans.each(item => {
@@ -724,9 +724,9 @@ pub fn SpannedConfig::set_col_span(
 ///|
 pub fn SpannedConfig::set_row_span(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
-  span : Int,
+  row : Int32,
+  col : Int32,
+  span : Int32,
 ) -> Unit {
   let next = []
   self.row_spans.each(item => {
@@ -744,10 +744,10 @@ pub fn SpannedConfig::set_row_span(
 ///|
 pub fn SpannedConfig::set_span_source(
   self : SpannedConfig,
-  anchor_row : Int,
-  anchor_col : Int,
-  source_row : Int,
-  source_col : Int,
+  anchor_row : Int32,
+  anchor_col : Int32,
+  source_row : Int32,
+  source_col : Int32,
 ) -> Unit {
   let next = []
   self.span_sources.each(item => {
@@ -765,8 +765,8 @@ pub fn SpannedConfig::set_span_source(
 ///|
 pub fn SpannedConfig::clear_span_source(
   self : SpannedConfig,
-  anchor_row : Int,
-  anchor_col : Int,
+  anchor_row : Int32,
+  anchor_col : Int32,
 ) -> Unit {
   let next = []
   self.span_sources.each(item => {
@@ -793,8 +793,8 @@ pub fn SpannedConfig::clear_spans_and_overrides(self : SpannedConfig) -> Unit {
 ///|
 pub fn SpannedConfig::clear_unused_span_source(
   self : SpannedConfig,
-  anchor_row : Int,
-  anchor_col : Int,
+  anchor_row : Int32,
+  anchor_col : Int32,
 ) -> Unit {
   if self.col_span_at(anchor_row, anchor_col) <= 1 &&
     self.row_span_at(anchor_row, anchor_col) <= 1 {
@@ -805,9 +805,9 @@ pub fn SpannedConfig::clear_unused_span_source(
 ///|
 pub fn SpannedConfig::span_source_at(
   self : SpannedConfig,
-  anchor_row : Int,
-  anchor_col : Int,
-) -> (Int, Int) {
+  anchor_row : Int32,
+  anchor_col : Int32,
+) -> (Int32, Int32) {
   let mut index = self.span_sources.length() - 1
   while index >= 0 {
     let item = self.span_sources[index]
@@ -822,9 +822,9 @@ pub fn SpannedConfig::span_source_at(
 ///|
 pub fn SpannedConfig::span_anchor_for_source(
   self : SpannedConfig,
-  source_row : Int,
-  source_col : Int,
-) -> (Int, Int)? {
+  source_row : Int32,
+  source_col : Int32,
+) -> (Int32, Int32)? {
   let mut index = self.span_sources.length() - 1
   while index >= 0 {
     let item = self.span_sources[index]
@@ -839,9 +839,9 @@ pub fn SpannedConfig::span_anchor_for_source(
 ///|
 pub fn SpannedConfig::get_col_span(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
-) -> Int? {
+  row : Int32,
+  col : Int32,
+) -> Int32? {
   let mut index = self.col_spans.length() - 1
   while index >= 0 {
     let item = self.col_spans[index]
@@ -856,9 +856,9 @@ pub fn SpannedConfig::get_col_span(
 ///|
 pub fn SpannedConfig::get_row_span(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
-) -> Int? {
+  row : Int32,
+  col : Int32,
+) -> Int32? {
   let mut index = self.row_spans.length() - 1
   while index >= 0 {
     let item = self.row_spans[index]
@@ -873,9 +873,9 @@ pub fn SpannedConfig::get_row_span(
 ///|
 pub fn SpannedConfig::col_span_at(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
-) -> Int {
+  row : Int32,
+  col : Int32,
+) -> Int32 {
   match self.get_col_span(row, col) {
     Some(span) => span
     None => 1
@@ -885,9 +885,9 @@ pub fn SpannedConfig::col_span_at(
 ///|
 pub fn SpannedConfig::row_span_at(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
-) -> Int {
+  row : Int32,
+  col : Int32,
+) -> Int32 {
   match self.get_row_span(row, col) {
     Some(span) => span
     None => 1
@@ -907,8 +907,8 @@ pub fn SpannedConfig::has_row_spans(self : SpannedConfig) -> Bool {
 ///|
 pub fn SpannedConfig::is_cell_covered_by_col_span(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> Bool {
   for index in 0..<self.col_spans.length() {
     let item = self.col_spans[index]
@@ -922,8 +922,8 @@ pub fn SpannedConfig::is_cell_covered_by_col_span(
 ///|
 pub fn SpannedConfig::is_cell_covered_by_row_span(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> Bool {
   for index in 0..<self.row_spans.length() {
     let item = self.row_spans[index]
@@ -941,8 +941,8 @@ pub fn SpannedConfig::is_cell_covered_by_row_span(
 ///|
 pub fn SpannedConfig::is_cell_covered_by_both_spans(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> Bool {
   // Find anchor cells that have BOTH row and col spans,
   // then check if (row, col) is strictly inside both ranges.
@@ -970,8 +970,8 @@ pub fn SpannedConfig::is_cell_covered_by_both_spans(
 ///|
 pub fn SpannedConfig::is_cell_visible(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> Bool {
   for index in 0..<self.col_spans.length() {
     let item = self.col_spans[index]
@@ -997,7 +997,7 @@ pub fn SpannedConfig::is_cell_visible(
 }
 
 ///|
-fn map_index(index_map : Array[Int], index : Int) -> Int {
+fn map_index(index_map : Array[Int32], index : Int32) -> Int32 {
   if index < 0 || index >= index_map.length() {
     -1
   } else {
@@ -1007,10 +1007,10 @@ fn map_index(index_map : Array[Int], index : Int) -> Int {
 
 ///|
 fn mapped_runs(
-  index_map : Array[Int],
-  start : Int,
-  end : Int,
-) -> Array[(Int, Int)] {
+  index_map : Array[Int32],
+  start : Int32,
+  end : Int32,
+) -> Array[(Int32, Int32)] {
   let runs = []
   let mut run_start = -1
   let mut previous = -1
@@ -1038,9 +1038,9 @@ fn mapped_runs(
 
 ///|
 fn set_or_overwrite_3(
-  arr : Array[(Int, Int, Char)],
-  a : Int,
-  b : Int,
+  arr : Array[(Int32, Int32, Char)],
+  a : Int32,
+  b : Int32,
   ch : Char,
 ) -> Unit {
   for i in 0..<arr.length() {
@@ -1053,7 +1053,7 @@ fn set_or_overwrite_3(
 }
 
 ///|
-fn lookup_3(arr : Array[(Int, Int, Char)], a : Int, b : Int) -> Char? {
+fn lookup_3(arr : Array[(Int32, Int32, Char)], a : Int32, b : Int32) -> Char? {
   let mut result : Char? = None
   arr.each(item => if item.0 == a && item.1 == b { result = Some(item.2) })
   result
@@ -1064,8 +1064,8 @@ fn lookup_3(arr : Array[(Int, Int, Char)], a : Int, b : Int) -> Char? {
 /// Each border component is stored at the actual grid position it affects.
 pub fn SpannedConfig::set_cell_border(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
   border : CellBorder,
 ) -> Unit {
   match border.top {
@@ -1106,8 +1106,8 @@ pub fn SpannedConfig::set_cell_border(
 ///|
 pub fn SpannedConfig::horizontal_override_at(
   self : SpannedConfig,
-  row_boundary : Int,
-  col : Int,
+  row_boundary : Int32,
+  col : Int32,
 ) -> Char? {
   lookup_3(self.border_horizontal, row_boundary, col)
 }
@@ -1115,8 +1115,8 @@ pub fn SpannedConfig::horizontal_override_at(
 ///|
 pub fn SpannedConfig::vertical_override_at(
   self : SpannedConfig,
-  row : Int,
-  col_boundary : Int,
+  row : Int32,
+  col_boundary : Int32,
 ) -> Char? {
   lookup_3(self.border_vertical, row, col_boundary)
 }
@@ -1124,8 +1124,8 @@ pub fn SpannedConfig::vertical_override_at(
 ///|
 pub fn SpannedConfig::intersection_override_at(
   self : SpannedConfig,
-  row_boundary : Int,
-  col_boundary : Int,
+  row_boundary : Int32,
+  col_boundary : Int32,
 ) -> Char? {
   lookup_3(self.border_intersection, row_boundary, col_boundary)
 }
@@ -1142,10 +1142,10 @@ pub fn SpannedConfig::has_cell_borders(self : SpannedConfig) -> Bool {
 /// Returns a CellBorder with the resolved border characters including overrides.
 pub fn SpannedConfig::get_cell_border(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
-  count_rows : Int,
-  count_cols : Int,
+  row : Int32,
+  col : Int32,
+  count_rows : Int32,
+  count_cols : Int32,
 ) -> CellBorder {
   let borders = self.borders()
   // Top border
@@ -1266,10 +1266,10 @@ pub fn SpannedConfig::get_cell_border(
 /// Returns false if the cell is covered by a col span or both spans.
 pub fn SpannedConfig::has_left_border(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
-  count_rows : Int,
-  count_cols : Int,
+  row : Int32,
+  col : Int32,
+  count_rows : Int32,
+  count_cols : Int32,
 ) -> Bool {
   if self.is_cell_covered_by_both_spans(row, col) ||
     self.is_cell_covered_by_col_span(row, col) {
@@ -1286,10 +1286,10 @@ pub fn SpannedConfig::has_left_border(
 /// Returns false if the cell is covered by a row span or both spans.
 pub fn SpannedConfig::has_top_border(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
-  count_rows : Int,
-  count_cols : Int,
+  row : Int32,
+  col : Int32,
+  count_rows : Int32,
+  count_cols : Int32,
 ) -> Bool {
   if self.is_cell_covered_by_both_spans(row, col) ||
     self.is_cell_covered_by_row_span(row, col) {
@@ -1304,10 +1304,10 @@ pub fn SpannedConfig::has_top_border(
 ///|
 pub fn SpannedConfig::set_margin(
   self : SpannedConfig,
-  top : Int,
-  bottom : Int,
-  left : Int,
-  right : Int,
+  top : Int32,
+  bottom : Int32,
+  left : Int32,
+  right : Int32,
   fill_top : Char,
   fill_bottom : Char,
   fill_left : Char,
@@ -1326,10 +1326,10 @@ pub fn SpannedConfig::set_margin(
 ///|
 pub fn SpannedConfig::set_margin_offset(
   self : SpannedConfig,
-  top : Int,
-  bottom : Int,
-  left : Int,
-  right : Int,
+  top : Int32,
+  bottom : Int32,
+  left : Int32,
+  right : Int32,
 ) -> Unit {
   self.margin_offset_top = top
   self.margin_offset_bottom = bottom
@@ -1354,8 +1354,8 @@ pub fn SpannedConfig::has_margin(self : SpannedConfig) -> Bool {
 ///|
 pub fn SpannedConfig::remap(
   self : SpannedConfig,
-  row_map : Array[Int],
-  col_map : Array[Int],
+  row_map : Array[Int32],
+  col_map : Array[Int32],
 ) -> Unit {
   self.remap_formatting(row_map, col_map)
   remap_side_rules(self.padding_fills, row_map, col_map)
@@ -1577,12 +1577,12 @@ pub fn SpannedConfig::remap(
 /// Used when inserting a horizontal panel row.
 pub fn SpannedConfig::shift_row_spans_down(
   self : SpannedConfig,
-  target_row : Int,
+  target_row : Int32,
 ) -> Unit {
   // Collect current spans, then rewrite them shifted
-  let col_spans : Array[(Int, Int, Int)] = []
+  let col_spans : Array[(Int32, Int32, Int32)] = []
   self.col_spans.each(item => col_spans.push(item))
-  let row_spans : Array[(Int, Int, Int)] = []
+  let row_spans : Array[(Int32, Int32, Int32)] = []
   self.row_spans.each(item => row_spans.push(item))
   // Process col_spans: shift rows >= target_row
   col_spans.each(item => {
@@ -1599,7 +1599,7 @@ pub fn SpannedConfig::shift_row_spans_down(
     }
   })
   // Shift span sources
-  let sources : Array[(Int, Int, Int, Int)] = []
+  let sources : Array[(Int32, Int32, Int32, Int32)] = []
   self.span_sources.each(item => sources.push(item))
   self.span_sources.clear()
   sources.each(item => {
@@ -1633,11 +1633,11 @@ pub fn SpannedConfig::shift_row_spans_down(
 /// Used when inserting a vertical panel col.
 pub fn SpannedConfig::shift_col_spans_right(
   self : SpannedConfig,
-  target_col : Int,
+  target_col : Int32,
 ) -> Unit {
-  let col_spans : Array[(Int, Int, Int)] = []
+  let col_spans : Array[(Int32, Int32, Int32)] = []
   self.col_spans.each(item => col_spans.push(item))
-  let row_spans : Array[(Int, Int, Int)] = []
+  let row_spans : Array[(Int32, Int32, Int32)] = []
   self.row_spans.each(item => row_spans.push(item))
   // Process col_spans: shift cols >= target_col
   col_spans.each(item => {
@@ -1654,7 +1654,7 @@ pub fn SpannedConfig::shift_col_spans_right(
     }
   })
   // Shift span sources
-  let sources : Array[(Int, Int, Int, Int)] = []
+  let sources : Array[(Int32, Int32, Int32, Int32)] = []
   self.span_sources.each(item => sources.push(item))
   self.span_sources.clear()
   sources.each(item => {

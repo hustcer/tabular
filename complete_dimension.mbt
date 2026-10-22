@@ -1,8 +1,8 @@
 ///|
 /// Cached column widths and row heights. Options invalidate only affected axes.
 pub struct CompleteDimension {
-  mut widths : Array[Int]?
-  mut heights : Array[Int]?
+  mut widths : Array[Int32]?
+  mut heights : Array[Int32]?
 } derive(Eq, Debug)
 
 ///|
@@ -23,17 +23,17 @@ pub fn CompleteDimension::is_empty(self : CompleteDimension) -> Bool {
 ///|
 pub fn CompleteDimension::set_widths(
   self : CompleteDimension,
-  widths : Array[Int],
+  widths : Array[Int32],
 ) -> Unit {
-  self.widths = Some(widths.map(value => Int::max(0, value)))
+  self.widths = Some(widths.map(value => Int32::max(0, value)))
 }
 
 ///|
 pub fn CompleteDimension::set_heights(
   self : CompleteDimension,
-  heights : Array[Int],
+  heights : Array[Int32],
 ) -> Unit {
-  self.heights = Some(heights.map(value => Int::max(0, value)))
+  self.heights = Some(heights.map(value => Int32::max(0, value)))
 }
 
 ///|
@@ -53,25 +53,30 @@ pub fn CompleteDimension::clear(self : CompleteDimension) -> Unit {
 }
 
 ///|
-pub fn CompleteDimension::get_widths(self : CompleteDimension) -> Array[Int]? {
+pub fn CompleteDimension::get_widths(self : CompleteDimension) -> Array[Int32]? {
   self.widths.map(Array::copy)
 }
 
 ///|
-pub fn CompleteDimension::get_heights(self : CompleteDimension) -> Array[Int]? {
+pub fn CompleteDimension::get_heights(
+  self : CompleteDimension,
+) -> Array[Int32]? {
   self.heights.map(Array::copy)
 }
 
 ///|
-pub fn CompleteDimension::get_width(self : CompleteDimension, col : Int) -> Int {
+pub fn CompleteDimension::get_width(
+  self : CompleteDimension,
+  col : Int32,
+) -> Int32 {
   self.widths.unwrap()[col]
 }
 
 ///|
 pub fn CompleteDimension::get_height(
   self : CompleteDimension,
-  row : Int,
-) -> Int {
+  row : Int32,
+) -> Int32 {
   self.heights.unwrap()[row]
 }
 
@@ -135,14 +140,14 @@ pub fn Table::dimension_cache(self : Table) -> CompleteDimension {
 }
 
 ///|
-pub fn Table::total_width(self : Table) -> Int {
+pub fn Table::total_width(self : Table) -> Int32 {
   let dims = self.dimension_snapshot()
   dims.estimate(self)
   table_width(self, dims.get_widths().unwrap()[:self.count_cols()].to_owned())
 }
 
 ///|
-pub fn Table::total_height(self : Table) -> Int {
+pub fn Table::total_height(self : Table) -> Int32 {
   let dims = self.dimension_snapshot()
   dims.estimate(self)
   dims

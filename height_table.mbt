@@ -118,7 +118,7 @@ pub impl[M : Measurement, P : ResizeSelector] TableOption for TableHeightLimit[
 ///|
 // Measure records afresh, independently of cached dimensions. Include legacy
 // render-time modes so height options use the same layout as the renderer.
-fn height_table_measure(table : Table) -> (Int, Array[Int]) {
+fn height_table_measure(table : Table) -> (Int32, Array[Int32]) {
   let heights = @papergrid.IterGridDimension::measure_heights(
     @papergrid.IterRecords::new(table.rows),
     table.config,
@@ -133,21 +133,21 @@ fn height_table_measure(table : Table) -> (Int, Array[Int]) {
 
 ///|
 pub struct HeightList {
-  heights : Array[Int]
+  heights : Array[Int32]
 } derive(Debug)
 
 ///|
-pub fn HeightList::new(heights : Array[Int]) -> HeightList {
+pub fn HeightList::new(heights : Array[Int32]) -> HeightList {
   { heights: heights.copy(), }
 }
 
 ///|
-pub fn HeightList::from_array(heights : Array[Int]) -> HeightList {
+pub fn HeightList::from_array(heights : Array[Int32]) -> HeightList {
   HeightList::new(heights)
 }
 
 ///|
-pub fn HeightList::from_iter(heights : Iter[Int]) -> HeightList {
+pub fn HeightList::from_iter(heights : Iter[Int32]) -> HeightList {
   HeightList::new(heights.to_array())
 }
 
@@ -162,7 +162,7 @@ pub fn HeightList::from_iter(heights : Iter[Int]) -> HeightList {
 ///   assert_eq(table.to_string(), "+-----+\n+-----+\n| two |\n|     |\n+-----+")
 /// }
 /// ```
-pub fn Height::list(heights : Array[Int]) -> HeightList {
+pub fn Height::list(heights : Array[Int32]) -> HeightList {
   HeightList::new(heights)
 }
 

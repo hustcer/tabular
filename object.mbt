@@ -3,7 +3,7 @@
 /// Each group is an entity: a row, a column, a cell, or the whole table.
 /// Operations such as `Duplicate` restart the source sequence for each group.
 pub(open) trait Object {
-  fn cells(Self, Table) -> Array[Array[(Int, Int)]]
+  fn cells(Self, Table) -> Array[Array[(Int32, Int32)]]
   fn entities(Self, Table) -> Array[Entity] = _
 }
 
@@ -72,12 +72,12 @@ pub impl Object for Cell with fn cells(self, table) {
 }
 
 ///|
-pub impl Object for (Int, Int) with fn cells(self, table) {
+pub impl Object for (Int32, Int32) with fn cells(self, table) {
   Object::cells(Cell::new(self.0, self.1), table)
 }
 
 ///|
-pub impl Object for (Int, Int) with fn entities(self, table) {
+pub impl Object for (Int32, Int32) with fn entities(self, table) {
   Object::entities(Cell::new(self.0, self.1), table)
 }
 

@@ -2,7 +2,7 @@
 /// Clean layout-disrupting control characters and expand tabs in records.
 pub struct TextCleanup {
   priv cleaning : Bool
-  priv tab : Int?
+  priv tab : Int32?
 }
 
 ///|
@@ -26,9 +26,9 @@ pub fn TextCleanup::remove_control_chars(self : TextCleanup) -> TextCleanup {
 /// Replace each tab with `tab_width` spaces, independently of its column.
 pub fn TextCleanup::expand_tabs(
   self : TextCleanup,
-  tab_width : Int,
+  tab_width : Int32,
 ) -> TextCleanup {
-  { ..self, tab: Some(Int::max(0, tab_width)), }
+  { ..self, tab: Some(Int32::max(0, tab_width)), }
 }
 
 ///|
@@ -44,7 +44,7 @@ pub fn TextCleanup::clean_text(text : String) -> String {
 }
 
 ///|
-fn charset_transform(text : String, clean : Bool, tab_size : Int?) -> String {
+fn charset_transform(text : String, clean : Bool, tab_size : Int32?) -> String {
   if !clean && tab_size is None {
     return text
   }

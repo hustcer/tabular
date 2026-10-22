@@ -44,7 +44,7 @@ pub fn Table::concat(self : Table, concat : Concat) -> Table {
   let right_rows = rhs.count_rows()
   let right_cols = rhs.count_cols()
   self.rows = if concat.horizontal {
-    Array::makei(Int::max(left_rows, right_rows), row => {
+    Array::makei(Int32::max(left_rows, right_rows), row => {
       Array::makei(left_cols + right_cols, col => {
         if col >= left_cols && row < right_rows {
           rhs.get_cell(row, col - left_cols)
@@ -59,7 +59,7 @@ pub fn Table::concat(self : Table, concat : Concat) -> Table {
     })
   } else {
     Array::makei(left_rows + right_rows, row => {
-      Array::makei(Int::max(left_cols, right_cols), col => {
+      Array::makei(Int32::max(left_cols, right_cols), col => {
         if row >= left_rows && col < right_cols {
           rhs.get_cell(row - left_rows, col)
         } else if col >= left_cols {

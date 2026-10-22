@@ -21,8 +21,8 @@ priv enum AnsiMode {
   Ground
   Escape
   EscapeIntermediate
-  Csi(Int, Bool)
-  CsiIntermediate(Int)
+  Csi(Int32, Bool)
+  CsiIntermediate(Int32)
   CsiIgnore
   Osc
   DcsHeader
@@ -34,12 +34,12 @@ priv enum AnsiMode {
 priv struct AnsiParser {
   chars : Array[Char]
   mut mode : AnsiMode
-  mut position : Int
-  mut start : Int
-  mut text_length : Int
+  mut position : Int32
+  mut start : Int32
+  mut text_length : Int32
   mut pending : AnsiKind?
   mut previous_escape : Bool
-  mut parameters : Int
+  mut parameters : Int32
 }
 
 ///|
@@ -172,8 +172,8 @@ fn AnsiParser::advance(self : AnsiParser, ch : Char) -> Unit {
 fn AnsiParser::token(
   self : AnsiParser,
   kind : AnsiKind,
-  start : Int,
-  end_ : Int,
+  start : Int32,
+  end_ : Int32,
 ) -> AnsiToken {
   { kind, text: String::from_array(self.chars[start:end_]), }
 }

@@ -139,8 +139,8 @@ pub fn SpannedConfig::set_color(
 ///|
 fn SpannedConfig::text_format_at(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> TextFormat {
   let result = TextFormat::{
     formatting: Formatting::default(),
@@ -171,8 +171,8 @@ fn SpannedConfig::text_format_at(
 ///|
 pub fn SpannedConfig::get_formatting(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> Formatting {
   self.text_format_at(row, col).formatting
 }
@@ -180,8 +180,8 @@ pub fn SpannedConfig::get_formatting(
 ///|
 pub fn SpannedConfig::get_alignment_fill(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> Char {
   self.text_format_at(row, col).justification
 }
@@ -189,8 +189,8 @@ pub fn SpannedConfig::get_alignment_fill(
 ///|
 pub fn SpannedConfig::get_alignment_fill_color(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> ANSIBuf? {
   self.text_format_at(row, col).justification_color
 }
@@ -198,8 +198,8 @@ pub fn SpannedConfig::get_alignment_fill_color(
 ///|
 pub fn SpannedConfig::get_color(
   self : SpannedConfig,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> ANSIBuf? {
   self.text_format_at(row, col).color
 }
@@ -207,8 +207,8 @@ pub fn SpannedConfig::get_color(
 ///|
 fn SpannedConfig::remap_formatting(
   self : SpannedConfig,
-  row_map : Array[Int],
-  col_map : Array[Int],
+  row_map : Array[Int32],
+  col_map : Array[Int32],
 ) -> Unit {
   let rules = []
   for rule in self.formatting_rules {

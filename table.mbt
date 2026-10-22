@@ -3,7 +3,7 @@ pub struct Table {
   mut rows : Array[Array[String]]
   config : @papergrid.SpannedConfig
   dimension : CompleteDimension
-  priv mut option_depth : Int
+  priv mut option_depth : Int32
 }
 
 ///|
@@ -15,17 +15,17 @@ pub fn Table::from_rows(rows : Array[Array[String]]) -> Table {
 }
 
 ///|
-pub fn Table::count_rows(self : Table) -> Int {
+pub fn Table::count_rows(self : Table) -> Int32 {
   self.rows.length()
 }
 
 ///|
-pub fn Table::count_cols(self : Table) -> Int {
+pub fn Table::count_cols(self : Table) -> Int32 {
   @papergrid.IterRecords::new(self.rows).count_cols()
 }
 
 ///|
-pub fn Table::shape(self : Table) -> (Int, Int) {
+pub fn Table::shape(self : Table) -> (Int32, Int32) {
   (self.count_rows(), self.count_cols())
 }
 

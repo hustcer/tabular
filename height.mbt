@@ -39,7 +39,7 @@ pub fn[M, P] CellHeightIncrease::priority(
 }
 
 ///|
-pub impl HeightOption for CellHeightIncrease[Int] with fn to_mode(self) {
+pub impl HeightOption for CellHeightIncrease[Int32] with fn to_mode(self) {
   @papergrid.HeightMode::increase(self.height)
 }
 
@@ -99,7 +99,7 @@ pub fn[M, P] CellHeightLimit::priority(
 }
 
 ///|
-pub impl HeightOption for CellHeightLimit[Int] with fn to_mode(self) {
+pub impl HeightOption for CellHeightLimit[Int32] with fn to_mode(self) {
   @papergrid.HeightMode::limit(self.height)
 }
 
@@ -139,8 +139,8 @@ pub impl[M : Measurement] TableOption for CellHeightLimit[M] with fn hint_change
 }
 
 ///|
-fn height_limit_lines(text : String, height : Int) -> String {
-  @papergrid.get_lines(text).iter().take(Int::max(0, height)).join("\n")
+fn height_limit_lines(text : String, height : Int32) -> String {
+  @papergrid.get_lines(text).iter().take(Int32::max(0, height)).join("\n")
 }
 
 ///|

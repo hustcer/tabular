@@ -48,22 +48,22 @@ pub fn colorize_suffix(text : String, suffix : String) -> String {
 ///|
 priv struct WordBlocks {
   blocks : Array[StyledBlock]
-  mut index : Int
-  mut position : Int
+  mut index : Int32
+  mut position : Int32
 }
 
 ///|
 fn WordBlocks::take(
   self : WordBlocks,
   out : StringBuilder,
-  count : Int,
+  count : Int32,
   skip : Bool,
 ) -> Unit {
   let mut remaining = count
   while remaining > 0 && self.index < self.blocks.length() {
     let block = self.blocks[self.index]
     let available = block.text.length() - self.position
-    let amount = Int::min(remaining, available)
+    let amount = Int32::min(remaining, available)
     let started = self.position > 0
     if !started && (!skip || remaining < available) {
       out.write_string(block.prefix)
@@ -105,10 +105,10 @@ fn WordBlocks::break_line(
 ///|
 fn wrap_words(
   text : String,
-  width : Int,
+  width : Int32,
   prefix : String,
   suffix : String,
-  placeholder? : String = "�",
+  placeholder~ : String = "�",
 ) -> String {
   guard width > 0 && !text.is_empty() else { return "" }
   let plain = strip_ansi(text)
@@ -148,7 +148,7 @@ fn wrap_words(
       continue
     }
     for ch in chars {
-      let size = Int::max(1, get_char_width(ch))
+      let size = Int32::max(1, get_char_width(ch))
       if used + size <= width {
         cursor.take(out, 1, false)
         used += size
@@ -174,7 +174,11 @@ fn wrap_words(
 }
 
 ///|
-fn wrap_words_plain(text : String, width : Int, replacement : String) -> String {
+fn wrap_words_plain(
+  text : String,
+  width : Int32,
+  replacement : String,
+) -> String {
   let out = StringBuilder()
   let mut used = 0
   for index, word in text.split(" ").to_array() {
@@ -199,7 +203,7 @@ fn wrap_words_plain(text : String, width : Int, replacement : String) -> String 
       continue
     }
     for ch in word {
-      let size = Int::max(1, get_char_width(ch))
+      let size = Int32::max(1, get_char_width(ch))
       if used + size > width {
         if size > width {
           if used == width {

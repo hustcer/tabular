@@ -12,27 +12,27 @@ pub fn apply_width(String, WidthMode) -> Array[String]
 
 pub fn colorize_suffix(String, String) -> String
 
-pub fn count_lines(String) -> Int
+pub fn count_lines(String) -> Int32
 
-pub fn count_tabs(String) -> Int
+pub fn count_tabs(String) -> Int32
 
-pub fn cut_str(String, Int) -> String
+pub fn cut_str(String, Int32) -> String
 
-pub fn get_char_width(Char) -> Int
+pub fn get_char_width(Char) -> Int32
 
-pub fn get_line_width(String) -> Int
+pub fn get_line_width(String) -> Int32
 
 pub fn get_lines(String) -> Array[String]
 
-pub fn get_string_width(String) -> Int
+pub fn get_string_width(String) -> Int32
 
-pub fn get_text_dimension(String) -> (Int, Int)
+pub fn get_text_dimension(String) -> (Int32, Int32)
 
-pub fn get_text_width(String) -> Int
+pub fn get_text_width(String) -> Int32
 
 pub fn processed_lines(String, WidthMode, HeightMode) -> Array[String]
 
-pub fn replace_tab(String, Int) -> String
+pub fn replace_tab(String, Int32) -> String
 
 pub fn split_lines(String) -> Array[String]
 
@@ -40,7 +40,7 @@ pub fn strip_ansi(String) -> String
 
 pub fn trim_ansi_whitespace(String) -> String
 
-pub fn wrap_text(String, Int, placeholder? : String, keep_words? : Bool) -> String
+pub fn wrap_text(String, Int32, placeholder? : String, keep_words? : Bool) -> String
 
 // Errors
 
@@ -101,7 +101,7 @@ pub struct Borders {
 }
 pub fn Borders::ascii() -> Self
 pub fn Borders::ascii_rounded() -> Self
-pub fn Borders::build_line(Self, Char?, Char?, Char?, Char?, Array[Int]) -> String
+pub fn Borders::build_line(Self, Char?, Char?, Char?, Char?, Array[Int32]) -> String
 pub fn Borders::dots() -> Self
 pub fn Borders::empty() -> Self
 pub fn Borders::extended() -> Self
@@ -152,12 +152,12 @@ pub fn CellBorder::filled(Char) -> Self
 
 pub(all) enum Entity {
   Global
-  Row(Int)
-  Col(Int)
-  Cell(Int, Int)
+  Row(Int32)
+  Col(Int32)
+  Cell(Int32, Int32)
 } derive(Eq, @debug.Debug)
 pub fn Entity::equal(Self, Self) -> Bool
-pub fn Entity::iter(Self, Int, Int) -> Iter[(Int, Int)]
+pub fn Entity::iter(Self, Int32, Int32) -> Iter[(Int32, Int32)]
 pub fn Entity::not_equal(Self, Self) -> Bool
 pub fn Entity::to_repr(Self) -> @debug.Repr
 
@@ -183,11 +183,11 @@ pub fn HAlign::right() -> Self
 
 pub enum HeightMode {
   None
-  Increase(Int)
-  Limit(Int)
+  Increase(Int32)
+  Limit(Int32)
 }
-pub fn HeightMode::increase(Int) -> Self
-pub fn HeightMode::limit(Int) -> Self
+pub fn HeightMode::increase(Int32) -> Self
+pub fn HeightMode::limit(Int32) -> Self
 pub fn HeightMode::none() -> Self
 
 pub struct HorizontalLine {
@@ -215,21 +215,21 @@ pub fn HorizontalLines::none() -> Self
 
 pub(all) struct Indent {
   fill : Char
-  size : Int
+  size : Int32
 } derive(Compare, Eq, Hash, @debug.Debug)
-pub fn Indent::compare(Self, Self) -> Int
+pub fn Indent::compare(Self, Self) -> Int32
 pub fn Indent::default() -> Self
 pub fn Indent::equal(Self, Self) -> Bool
-pub fn Indent::hash(Self) -> Int
+pub fn Indent::hash(Self) -> Int32
 pub fn Indent::hash_combine(Self, Hasher) -> Unit
 pub fn Indent::is_empty(Self) -> Bool
-pub fn Indent::new(Int, Char) -> Self
+pub fn Indent::new(Int32, Char) -> Self
 pub fn Indent::not_equal(Self, Self) -> Bool
 pub fn Indent::op_ge(Self, Self) -> Bool
 pub fn Indent::op_gt(Self, Self) -> Bool
 pub fn Indent::op_le(Self, Self) -> Bool
 pub fn Indent::op_lt(Self, Self) -> Bool
-pub fn Indent::spaced(Int) -> Self
+pub fn Indent::spaced(Int32) -> Self
 pub fn Indent::to_repr(Self) -> @debug.Repr
 pub fn Indent::zero() -> Self
 pub impl Default for Indent
@@ -243,38 +243,38 @@ pub fn IterGrid::new(IterRecords, SpannedConfig, IterGridDimension) -> Self
 pub fn IterGrid::to_string(Self) -> String
 
 pub struct IterGridDimension {
-  mut widths : Array[Int]
-  mut heights : Array[Int]?
+  mut widths : Array[Int32]
+  mut heights : Array[Int32]?
 }
 pub fn IterGridDimension::default() -> Self
 pub fn IterGridDimension::estimate(Self, IterRecords, SpannedConfig) -> Unit
-pub fn IterGridDimension::measure_heights(IterRecords, SpannedConfig, apply_modes? : Bool) -> Array[Int]
-pub fn IterGridDimension::measure_rendered(IterRecords, SpannedConfig) -> (Array[Int], Array[Int])
-pub fn IterGridDimension::measure_widths(IterRecords, SpannedConfig) -> Array[Int]
-pub fn IterGridDimension::set_heights(Self, Array[Int]) -> Unit
-pub fn IterGridDimension::set_widths(Self, Array[Int]) -> Unit
-pub fn IterGridDimension::total_height(IterRecords, SpannedConfig) -> Int
-pub fn IterGridDimension::total_width(IterRecords, SpannedConfig) -> Int
-pub fn IterGridDimension::widths(Self) -> Array[Int]
+pub fn IterGridDimension::measure_heights(IterRecords, SpannedConfig, apply_modes? : Bool) -> Array[Int32]
+pub fn IterGridDimension::measure_rendered(IterRecords, SpannedConfig) -> (Array[Int32], Array[Int32])
+pub fn IterGridDimension::measure_widths(IterRecords, SpannedConfig) -> Array[Int32]
+pub fn IterGridDimension::set_heights(Self, Array[Int32]) -> Unit
+pub fn IterGridDimension::set_widths(Self, Array[Int32]) -> Unit
+pub fn IterGridDimension::total_height(IterRecords, SpannedConfig) -> Int32
+pub fn IterGridDimension::total_width(IterRecords, SpannedConfig) -> Int32
+pub fn IterGridDimension::widths(Self) -> Array[Int32]
 
 pub struct IterRecords {
   rows : Array[Array[String]]
-  count_cols : Int
+  count_cols : Int32
 }
-pub fn IterRecords::count_cols(Self) -> Int
-pub fn IterRecords::count_rows(Self) -> Int
-pub fn IterRecords::get_cell(Self, Int, Int) -> String
+pub fn IterRecords::count_cols(Self) -> Int32
+pub fn IterRecords::count_rows(Self) -> Int32
+pub fn IterRecords::get_cell(Self, Int32, Int32) -> String
 pub fn IterRecords::new(Array[Array[String]]) -> Self
 pub fn IterRecords::rows(Self) -> Array[Array[String]]
 
 pub(all) enum Offset {
-  Start(Int)
-  End(Int)
+  Start(Int32)
+  End(Int32)
 } derive(Compare, Eq, Hash, @debug.Debug)
-pub fn Offset::compare(Self, Self) -> Int
+pub fn Offset::compare(Self, Self) -> Int32
 pub fn Offset::equal(Self, Self) -> Bool
-pub fn Offset::from_int(Int) -> Self
-pub fn Offset::hash(Self) -> Int
+pub fn Offset::from_int(Int32) -> Self
+pub fn Offset::hash(Self) -> Int32
 pub fn Offset::hash_combine(Self, Hasher) -> Unit
 pub fn Offset::not_equal(Self, Self) -> Bool
 pub fn Offset::op_ge(Self, Self) -> Bool
@@ -284,18 +284,18 @@ pub fn Offset::op_lt(Self, Self) -> Bool
 pub fn Offset::to_repr(Self) -> @debug.Repr
 
 pub struct PeekableGridDimension {
-  mut widths : Array[Int]
-  mut heights : Array[Int]
+  mut widths : Array[Int32]
+  mut heights : Array[Int32]
 } derive(Eq, @debug.Debug)
 pub fn PeekableGridDimension::default() -> Self
-pub fn PeekableGridDimension::dimensions(Self) -> (Array[Int], Array[Int])
+pub fn PeekableGridDimension::dimensions(Self) -> (Array[Int32], Array[Int32])
 pub fn PeekableGridDimension::equal(Self, Self) -> Bool
 pub fn PeekableGridDimension::estimate(Self, IterRecords, SpannedConfig) -> Unit
-pub fn PeekableGridDimension::get_height(Self, Int) -> Int
-pub fn PeekableGridDimension::get_width(Self, Int) -> Int
-pub fn PeekableGridDimension::measure(IterRecords, SpannedConfig) -> (Array[Int], Array[Int])
-pub fn PeekableGridDimension::measure_heights(IterRecords, SpannedConfig) -> Array[Int]
-pub fn PeekableGridDimension::measure_widths(IterRecords, SpannedConfig) -> Array[Int]
+pub fn PeekableGridDimension::get_height(Self, Int32) -> Int32
+pub fn PeekableGridDimension::get_width(Self, Int32) -> Int32
+pub fn PeekableGridDimension::measure(IterRecords, SpannedConfig) -> (Array[Int32], Array[Int32])
+pub fn PeekableGridDimension::measure_heights(IterRecords, SpannedConfig) -> Array[Int32]
+pub fn PeekableGridDimension::measure_widths(IterRecords, SpannedConfig) -> Array[Int32]
 pub fn PeekableGridDimension::not_equal(Self, Self) -> Bool
 pub fn PeekableGridDimension::to_repr(Self) -> @debug.Repr
 
@@ -307,12 +307,12 @@ pub(all) struct Sides[T] {
   top : T
   bottom : T
 } derive(Compare, Eq, Hash, @debug.Debug)
-pub fn[T : Compare] Sides::compare(Self[T], Self[T]) -> Int
+pub fn[T : Compare] Sides::compare(Self[T], Self[T]) -> Int32
 pub fn[T : Default] Sides::default() -> Self[T]
 pub fn[T : Eq] Sides::equal(Self[T], Self[T]) -> Bool
 pub fn[T] Sides::filled(T) -> Self[T]
 pub fn[T, U] Sides::fold(Self[T], U, (U, T) -> U) -> U
-pub fn[T : Hash] Sides::hash(Self[T]) -> Int
+pub fn[T : Hash] Sides::hash(Self[T]) -> Int32
 pub fn[T : Hash] Sides::hash_combine(Self[T], Hasher) -> Unit
 pub fn[T] Sides::is_empty(Self[T?]) -> Bool
 pub fn[T, U] Sides::map(Self[T], (T) -> U) -> Self[U]
@@ -327,142 +327,142 @@ pub impl[T : Default] Default for Sides[T]
 
 pub struct SpannedConfig {
   mut borders : Borders
-  mut padding_left : Int
-  mut padding_right : Int
-  mut padding_top : Int
-  mut padding_bottom : Int
+  mut padding_left : Int32
+  mut padding_right : Int32
+  mut padding_top : Int32
+  mut padding_bottom : Int32
   mut align : HAlign
   mut valign : VAlign
   mut width_mode : WidthMode
   mut height_mode : HeightMode
   mut horizontal_lines : HorizontalLines
-  custom_horizontal_lines : Array[(Int, HorizontalLine)]
+  custom_horizontal_lines : Array[(Int32, HorizontalLine)]
   width_rules : Array[(Scope, WidthMode)]
   height_rules : Array[(Scope, HeightMode)]
   align_rules : Array[(Scope, HAlign)]
   valign_rules : Array[(Scope, VAlign)]
-  padding_rules : Array[(Scope, Int, Int, Int, Int)]
-  col_spans : Array[(Int, Int, Int)]
-  row_spans : Array[(Int, Int, Int)]
-  span_sources : Array[(Int, Int, Int, Int)]
-  border_horizontal : Array[(Int, Int, Char)]
-  border_vertical : Array[(Int, Int, Char)]
-  border_intersection : Array[(Int, Int, Char)]
-  mut margin_top : Int
-  mut margin_bottom : Int
-  mut margin_left : Int
-  mut margin_right : Int
+  padding_rules : Array[(Scope, Int32, Int32, Int32, Int32)]
+  col_spans : Array[(Int32, Int32, Int32)]
+  row_spans : Array[(Int32, Int32, Int32)]
+  span_sources : Array[(Int32, Int32, Int32, Int32)]
+  border_horizontal : Array[(Int32, Int32, Char)]
+  border_vertical : Array[(Int32, Int32, Char)]
+  border_intersection : Array[(Int32, Int32, Char)]
+  mut margin_top : Int32
+  mut margin_bottom : Int32
+  mut margin_left : Int32
+  mut margin_right : Int32
   mut margin_fill_top : Char
   mut margin_fill_bottom : Char
   mut margin_fill_left : Char
   mut margin_fill_right : Char
-  mut margin_offset_top : Int
-  mut margin_offset_bottom : Int
-  mut margin_offset_left : Int
-  mut margin_offset_right : Int
+  mut margin_offset_top : Int32
+  mut margin_offset_bottom : Int32
+  mut margin_offset_left : Int32
+  mut margin_offset_right : Int32
   // private fields
 }
 pub fn SpannedConfig::align(Self) -> HAlign
-pub fn SpannedConfig::align_at(Self, Int, Int) -> HAlign
+pub fn SpannedConfig::align_at(Self, Int32, Int32) -> HAlign
 pub fn SpannedConfig::borders(Self) -> Borders
-pub fn SpannedConfig::clear_span_source(Self, Int, Int) -> Unit
+pub fn SpannedConfig::clear_span_source(Self, Int32, Int32) -> Unit
 pub fn SpannedConfig::clear_spans_and_overrides(Self) -> Unit
-pub fn SpannedConfig::clear_unused_span_source(Self, Int, Int) -> Unit
-pub fn SpannedConfig::col_span_at(Self, Int, Int) -> Int
-pub fn SpannedConfig::count_horizontal(Self, Int) -> Int
-pub fn SpannedConfig::count_vertical(Self, Int) -> Int
-pub fn SpannedConfig::custom_horizontal_line(Self, Int) -> HorizontalLine?
+pub fn SpannedConfig::clear_unused_span_source(Self, Int32, Int32) -> Unit
+pub fn SpannedConfig::col_span_at(Self, Int32, Int32) -> Int32
+pub fn SpannedConfig::count_horizontal(Self, Int32) -> Int32
+pub fn SpannedConfig::count_vertical(Self, Int32) -> Int32
+pub fn SpannedConfig::custom_horizontal_line(Self, Int32) -> HorizontalLine?
 pub fn SpannedConfig::default() -> Self
-pub fn SpannedConfig::get_alignment_fill(Self, Int, Int) -> Char
-pub fn SpannedConfig::get_alignment_fill_color(Self, Int, Int) -> ANSIBuf?
-pub fn SpannedConfig::get_cell_border(Self, Int, Int, Int, Int) -> CellBorder
-pub fn SpannedConfig::get_col_span(Self, Int, Int) -> Int?
-pub fn SpannedConfig::get_color(Self, Int, Int) -> ANSIBuf?
-pub fn SpannedConfig::get_formatting(Self, Int, Int) -> Formatting
+pub fn SpannedConfig::get_alignment_fill(Self, Int32, Int32) -> Char
+pub fn SpannedConfig::get_alignment_fill_color(Self, Int32, Int32) -> ANSIBuf?
+pub fn SpannedConfig::get_cell_border(Self, Int32, Int32, Int32, Int32) -> CellBorder
+pub fn SpannedConfig::get_col_span(Self, Int32, Int32) -> Int32?
+pub fn SpannedConfig::get_color(Self, Int32, Int32) -> ANSIBuf?
+pub fn SpannedConfig::get_formatting(Self, Int32, Int32) -> Formatting
 pub fn SpannedConfig::get_margin(Self) -> Sides[Indent]
 pub fn SpannedConfig::get_margin_color(Self) -> Sides[ANSIBuf?]
 pub fn SpannedConfig::get_margin_offsets(Self) -> Sides[Offset]
-pub fn SpannedConfig::get_padding(Self, Int, Int) -> Sides[Indent]
-pub fn SpannedConfig::get_padding_color(Self, Int, Int) -> Sides[ANSIBuf?]
-pub fn SpannedConfig::get_row_span(Self, Int, Int) -> Int?
+pub fn SpannedConfig::get_padding(Self, Int32, Int32) -> Sides[Indent]
+pub fn SpannedConfig::get_padding_color(Self, Int32, Int32) -> Sides[ANSIBuf?]
+pub fn SpannedConfig::get_row_span(Self, Int32, Int32) -> Int32?
 pub fn SpannedConfig::has_cell_borders(Self) -> Bool
 pub fn SpannedConfig::has_col_spans(Self) -> Bool
-pub fn SpannedConfig::has_horizontal(Self, Int, Int) -> Bool
-pub fn SpannedConfig::has_left_border(Self, Int, Int, Int, Int) -> Bool
+pub fn SpannedConfig::has_horizontal(Self, Int32, Int32) -> Bool
+pub fn SpannedConfig::has_left_border(Self, Int32, Int32, Int32, Int32) -> Bool
 pub fn SpannedConfig::has_margin(Self) -> Bool
 pub fn SpannedConfig::has_row_spans(Self) -> Bool
-pub fn SpannedConfig::has_top_border(Self, Int, Int, Int, Int) -> Bool
-pub fn SpannedConfig::has_vertical(Self, Int, Int) -> Bool
+pub fn SpannedConfig::has_top_border(Self, Int32, Int32, Int32, Int32) -> Bool
+pub fn SpannedConfig::has_vertical(Self, Int32, Int32) -> Bool
 pub fn SpannedConfig::height_mode(Self) -> HeightMode
-pub fn SpannedConfig::height_mode_at(Self, Int, Int) -> HeightMode
+pub fn SpannedConfig::height_mode_at(Self, Int32, Int32) -> HeightMode
 pub fn SpannedConfig::horizontal_lines(Self) -> HorizontalLines
-pub fn SpannedConfig::horizontal_override_at(Self, Int, Int) -> Char?
-pub fn SpannedConfig::intersection_override_at(Self, Int, Int) -> Char?
-pub fn SpannedConfig::is_cell_covered_by_both_spans(Self, Int, Int) -> Bool
-pub fn SpannedConfig::is_cell_covered_by_col_span(Self, Int, Int) -> Bool
-pub fn SpannedConfig::is_cell_covered_by_row_span(Self, Int, Int) -> Bool
-pub fn SpannedConfig::is_cell_visible(Self, Int, Int) -> Bool
-pub fn SpannedConfig::padding_at(Self, Int, Int) -> (Int, Int, Int, Int)
-pub fn SpannedConfig::padding_bottom(Self) -> Int
-pub fn SpannedConfig::padding_left(Self) -> Int
-pub fn SpannedConfig::padding_right(Self) -> Int
-pub fn SpannedConfig::padding_top(Self) -> Int
-pub fn SpannedConfig::remap(Self, Array[Int], Array[Int]) -> Unit
-pub fn SpannedConfig::row_span_at(Self, Int, Int) -> Int
+pub fn SpannedConfig::horizontal_override_at(Self, Int32, Int32) -> Char?
+pub fn SpannedConfig::intersection_override_at(Self, Int32, Int32) -> Char?
+pub fn SpannedConfig::is_cell_covered_by_both_spans(Self, Int32, Int32) -> Bool
+pub fn SpannedConfig::is_cell_covered_by_col_span(Self, Int32, Int32) -> Bool
+pub fn SpannedConfig::is_cell_covered_by_row_span(Self, Int32, Int32) -> Bool
+pub fn SpannedConfig::is_cell_visible(Self, Int32, Int32) -> Bool
+pub fn SpannedConfig::padding_at(Self, Int32, Int32) -> (Int32, Int32, Int32, Int32)
+pub fn SpannedConfig::padding_bottom(Self) -> Int32
+pub fn SpannedConfig::padding_left(Self) -> Int32
+pub fn SpannedConfig::padding_right(Self) -> Int32
+pub fn SpannedConfig::padding_top(Self) -> Int32
+pub fn SpannedConfig::remap(Self, Array[Int32], Array[Int32]) -> Unit
+pub fn SpannedConfig::row_span_at(Self, Int32, Int32) -> Int32
 pub fn SpannedConfig::set_align(Self, HAlign) -> Unit
 pub fn SpannedConfig::set_align_for_all(Self, HAlign) -> Unit
-pub fn SpannedConfig::set_align_for_cell(Self, Int, Int, HAlign) -> Unit
-pub fn SpannedConfig::set_align_for_cols(Self, Int, Int, HAlign) -> Unit
-pub fn SpannedConfig::set_align_for_rows(Self, Int, Int, HAlign) -> Unit
+pub fn SpannedConfig::set_align_for_cell(Self, Int32, Int32, HAlign) -> Unit
+pub fn SpannedConfig::set_align_for_cols(Self, Int32, Int32, HAlign) -> Unit
+pub fn SpannedConfig::set_align_for_rows(Self, Int32, Int32, HAlign) -> Unit
 pub fn SpannedConfig::set_alignment_fill(Self, Entity, Char, color? : ANSIBuf) -> Unit
 pub fn SpannedConfig::set_borders(Self, Borders) -> Unit
-pub fn SpannedConfig::set_cell_border(Self, Int, Int, CellBorder) -> Unit
-pub fn SpannedConfig::set_col_span(Self, Int, Int, Int) -> Unit
+pub fn SpannedConfig::set_cell_border(Self, Int32, Int32, CellBorder) -> Unit
+pub fn SpannedConfig::set_col_span(Self, Int32, Int32, Int32) -> Unit
 pub fn SpannedConfig::set_color(Self, Entity, ANSIBuf?) -> Unit
-pub fn SpannedConfig::set_custom_horizontal_lines(Self, Array[(Int, HorizontalLine)]) -> Unit
+pub fn SpannedConfig::set_custom_horizontal_lines(Self, Array[(Int32, HorizontalLine)]) -> Unit
 pub fn SpannedConfig::set_formatting(Self, Entity, Formatting) -> Unit
 pub fn SpannedConfig::set_height_mode(Self, HeightMode) -> Unit
 pub fn SpannedConfig::set_height_mode_for_all(Self, HeightMode) -> Unit
-pub fn SpannedConfig::set_height_mode_for_cell(Self, Int, Int, HeightMode) -> Unit
-pub fn SpannedConfig::set_height_mode_for_cols(Self, Int, Int, HeightMode) -> Unit
-pub fn SpannedConfig::set_height_mode_for_rows(Self, Int, Int, HeightMode) -> Unit
+pub fn SpannedConfig::set_height_mode_for_cell(Self, Int32, Int32, HeightMode) -> Unit
+pub fn SpannedConfig::set_height_mode_for_cols(Self, Int32, Int32, HeightMode) -> Unit
+pub fn SpannedConfig::set_height_mode_for_rows(Self, Int32, Int32, HeightMode) -> Unit
 pub fn SpannedConfig::set_horizontal_lines(Self, HorizontalLines) -> Unit
 pub fn SpannedConfig::set_line_alignment(Self, Entity, Bool) -> Unit
-pub fn SpannedConfig::set_margin(Self, Int, Int, Int, Int, Char, Char, Char, Char) -> Unit
+pub fn SpannedConfig::set_margin(Self, Int32, Int32, Int32, Int32, Char, Char, Char, Char) -> Unit
 pub fn SpannedConfig::set_margin_color(Self, Sides[ANSIBuf?]) -> Unit
-pub fn SpannedConfig::set_margin_offset(Self, Int, Int, Int, Int) -> Unit
+pub fn SpannedConfig::set_margin_offset(Self, Int32, Int32, Int32, Int32) -> Unit
 pub fn SpannedConfig::set_margin_offsets(Self, Sides[Offset]) -> Unit
 pub fn SpannedConfig::set_margin_sides(Self, Sides[Indent]) -> Unit
-pub fn SpannedConfig::set_padding(Self, Int, Int, Int, Int) -> Unit
+pub fn SpannedConfig::set_padding(Self, Int32, Int32, Int32, Int32) -> Unit
 pub fn SpannedConfig::set_padding_color(Self, Entity, Sides[ANSIBuf?]) -> Unit
-pub fn SpannedConfig::set_padding_for_all(Self, Int, Int, Int, Int) -> Unit
-pub fn SpannedConfig::set_padding_for_cell(Self, Int, Int, Int, Int, Int, Int) -> Unit
-pub fn SpannedConfig::set_padding_for_cols(Self, Int, Int, Int, Int, Int, Int) -> Unit
-pub fn SpannedConfig::set_padding_for_rows(Self, Int, Int, Int, Int, Int, Int) -> Unit
+pub fn SpannedConfig::set_padding_for_all(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn SpannedConfig::set_padding_for_cell(Self, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+pub fn SpannedConfig::set_padding_for_cols(Self, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+pub fn SpannedConfig::set_padding_for_rows(Self, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
 pub fn SpannedConfig::set_padding_sides(Self, Entity, Sides[Indent]) -> Unit
-pub fn SpannedConfig::set_row_span(Self, Int, Int, Int) -> Unit
-pub fn SpannedConfig::set_span_source(Self, Int, Int, Int, Int) -> Unit
+pub fn SpannedConfig::set_row_span(Self, Int32, Int32, Int32) -> Unit
+pub fn SpannedConfig::set_span_source(Self, Int32, Int32, Int32, Int32) -> Unit
 pub fn SpannedConfig::set_trim_horizontal(Self, Entity, Bool) -> Unit
 pub fn SpannedConfig::set_trim_vertical(Self, Entity, Bool) -> Unit
 pub fn SpannedConfig::set_valign(Self, VAlign) -> Unit
 pub fn SpannedConfig::set_valign_for_all(Self, VAlign) -> Unit
-pub fn SpannedConfig::set_valign_for_cell(Self, Int, Int, VAlign) -> Unit
-pub fn SpannedConfig::set_valign_for_cols(Self, Int, Int, VAlign) -> Unit
-pub fn SpannedConfig::set_valign_for_rows(Self, Int, Int, VAlign) -> Unit
+pub fn SpannedConfig::set_valign_for_cell(Self, Int32, Int32, VAlign) -> Unit
+pub fn SpannedConfig::set_valign_for_cols(Self, Int32, Int32, VAlign) -> Unit
+pub fn SpannedConfig::set_valign_for_rows(Self, Int32, Int32, VAlign) -> Unit
 pub fn SpannedConfig::set_width_mode(Self, WidthMode) -> Unit
 pub fn SpannedConfig::set_width_mode_for_all(Self, WidthMode) -> Unit
-pub fn SpannedConfig::set_width_mode_for_cell(Self, Int, Int, WidthMode) -> Unit
-pub fn SpannedConfig::set_width_mode_for_cols(Self, Int, Int, WidthMode) -> Unit
-pub fn SpannedConfig::set_width_mode_for_rows(Self, Int, Int, WidthMode) -> Unit
-pub fn SpannedConfig::shift_col_spans_right(Self, Int) -> Unit
-pub fn SpannedConfig::shift_row_spans_down(Self, Int) -> Unit
-pub fn SpannedConfig::span_anchor_for_source(Self, Int, Int) -> (Int, Int)?
-pub fn SpannedConfig::span_source_at(Self, Int, Int) -> (Int, Int)
+pub fn SpannedConfig::set_width_mode_for_cell(Self, Int32, Int32, WidthMode) -> Unit
+pub fn SpannedConfig::set_width_mode_for_cols(Self, Int32, Int32, WidthMode) -> Unit
+pub fn SpannedConfig::set_width_mode_for_rows(Self, Int32, Int32, WidthMode) -> Unit
+pub fn SpannedConfig::shift_col_spans_right(Self, Int32) -> Unit
+pub fn SpannedConfig::shift_row_spans_down(Self, Int32) -> Unit
+pub fn SpannedConfig::span_anchor_for_source(Self, Int32, Int32) -> (Int32, Int32)?
+pub fn SpannedConfig::span_source_at(Self, Int32, Int32) -> (Int32, Int32)
 pub fn SpannedConfig::valign(Self) -> VAlign
-pub fn SpannedConfig::valign_at(Self, Int, Int) -> VAlign
-pub fn SpannedConfig::vertical_override_at(Self, Int, Int) -> Char?
+pub fn SpannedConfig::valign_at(Self, Int32, Int32) -> VAlign
+pub fn SpannedConfig::vertical_override_at(Self, Int32, Int32) -> Char?
 pub fn SpannedConfig::width_mode(Self) -> WidthMode
-pub fn SpannedConfig::width_mode_at(Self, Int, Int) -> WidthMode
+pub fn SpannedConfig::width_mode_at(Self, Int32, Int32) -> WidthMode
 
 pub enum VAlign {
   Top
@@ -475,13 +475,13 @@ pub fn VAlign::top() -> Self
 
 pub enum WidthMode {
   None
-  Wrap(Int, String)
-  Truncate(Int, String)
+  Wrap(Int32, String)
+  Truncate(Int32, String)
 }
 pub fn WidthMode::none() -> Self
-pub fn WidthMode::truncate(Int, String) -> Self
-pub fn WidthMode::wrap(Int) -> Self
-pub fn WidthMode::wrap_with(Int, String) -> Self
+pub fn WidthMode::truncate(Int32, String) -> Self
+pub fn WidthMode::wrap(Int32) -> Self
+pub fn WidthMode::wrap_with(Int32, String) -> Self
 
 // Type aliases
 

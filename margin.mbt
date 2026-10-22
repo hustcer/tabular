@@ -1,10 +1,10 @@
 ///|
 /// Outer table spacing. Fill characters are configurable for each side.
 pub struct Margin {
-  left : Int
-  right : Int
-  top : Int
-  bottom : Int
+  left : Int32
+  right : Int32
+  top : Int32
+  bottom : Int32
   fill_left : Char
   fill_right : Char
   fill_top : Char
@@ -13,16 +13,16 @@ pub struct Margin {
 
 ///|
 pub fn Margin::new(
-  left~ : Int,
-  right~ : Int,
-  top~ : Int,
-  bottom~ : Int,
+  left~ : Int32,
+  right~ : Int32,
+  top~ : Int32,
+  bottom~ : Int32,
 ) -> Margin {
   {
-    left: Int::max(0, left),
-    right: Int::max(0, right),
-    top: Int::max(0, top),
-    bottom: Int::max(0, bottom),
+    left: Int32::max(0, left),
+    right: Int32::max(0, right),
+    top: Int32::max(0, top),
+    bottom: Int32::max(0, bottom),
     fill_left: ' ',
     fill_right: ' ',
     fill_top: ' ',

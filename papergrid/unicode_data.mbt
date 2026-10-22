@@ -4,7 +4,7 @@
 // transparent-zero-width flags in bits 18..21. Unlisted scalars have value 1.
 
 ///|
-let unicode_width_ranges : FixedArray[(Int, Int, Int)] = [
+let unicode_width_ranges : FixedArray[(Int32, Int32, Int32)] = [
   (10, 10, 5),
   (35, 35, 262145),
   (42, 42, 262145),

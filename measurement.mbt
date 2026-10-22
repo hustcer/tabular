@@ -31,12 +31,12 @@ pub(all) enum Attribute {
 /// }
 /// ```
 pub(open) trait Measurement {
-  fn measure(Self, Table, Attribute) -> Int
+  fn measure(Self, Table, Attribute) -> Int32
 }
 
 ///|
-pub impl Measurement for Int with fn measure(self, _table, _attribute) {
-  Int::max(0, self)
+pub impl Measurement for Int32 with fn measure(self, _table, _attribute) {
+  Int32::max(0, self)
 }
 
 ///|
@@ -66,46 +66,46 @@ pub fn Min::default() -> Min {
 }
 
 ///|
-pub(all) struct Percent(Int) derive(Eq, Debug)
+pub(all) struct Percent(Int32) derive(Eq, Debug)
 
 ///|
-pub fn Percent::new(value : Int) -> Percent {
-  Percent(Int::max(0, value))
+pub fn Percent::new(value : Int32) -> Percent {
+  Percent(Int32::max(0, value))
 }
 
 ///|
-fn measure_max_width(table : Table) -> Int {
+fn measure_max_width(table : Table) -> Int32 {
   let mut width = 0
   for row in table.rows {
     for cell in row {
-      width = Int::max(width, @papergrid.get_text_width(cell))
+      width = Int32::max(width, @papergrid.get_text_width(cell))
     }
   }
   width
 }
 
 ///|
-fn measure_min_width(table : Table) -> Int {
+fn measure_min_width(table : Table) -> Int32 {
   let columns = table.count_cols()
   let mut width = 0
   for row in table.rows {
     let mut smallest = if columns == 0 { 0 } else { 0x7fffffff }
     for col in 0..<columns {
-      smallest = Int::min(
+      smallest = Int32::min(
         smallest,
         @papergrid.get_text_width(row.get(col).unwrap_or("")),
       )
     }
-    width = Int::max(width, smallest)
+    width = Int32::max(width, smallest)
   }
   width
 }
 
 ///|
-fn row_height(row : Array[String], columns : Int) -> Int {
+fn row_height(row : Array[String], columns : Int32) -> Int32 {
   let mut height = 0
   for col in 0..<columns {
-    height = Int::max(
+    height = Int32::max(
       height,
       @papergrid.count_lines(row.get(col).unwrap_or("")),
     )
@@ -120,7 +120,7 @@ pub impl Measurement for Max with fn measure(_self, table, attribute) {
     Width => measure_max_width(table)
     Height =>
       table.rows.fold(init=0, (height, row) => {
-        Int::max(height, row_height(row, columns))
+        Int32::max(height, row_height(row, columns))
       })
   }
 }
@@ -135,15 +135,15 @@ pub impl Measurement for Min with fn measure(_self, table, attribute) {
         0
       } else {
         table.rows.fold(init=0x7fffffff, (height, row) => {
-          Int::min(height, row_height(row, columns))
+          Int32::min(height, row_height(row, columns))
         })
       }
   }
 }
 
 ///|
-fn percent_of(total : Int, percent : Int) -> Int {
-  let result = total.to_int64() * Int::max(0, percent).to_int64() / 100L
+fn percent_of(total : Int32, percent : Int32) -> Int32 {
+  let result = total.to_int64() * Int32::max(0, percent).to_int64() / 100L
   if result > 0x7fffffffL {
     0x7fffffff
   } else {

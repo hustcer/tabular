@@ -1,7 +1,7 @@
 ///|
 pub struct IterGridDimension {
-  mut widths : Array[Int]
-  mut heights : Array[Int]?
+  mut widths : Array[Int32]
+  mut heights : Array[Int32]?
 }
 
 ///|
@@ -74,7 +74,7 @@ pub fn IterGridDimension::estimate(
 }
 
 ///|
-pub fn IterGridDimension::widths(self : IterGridDimension) -> Array[Int] {
+pub fn IterGridDimension::widths(self : IterGridDimension) -> Array[Int32] {
   self.widths
 }
 
@@ -98,7 +98,7 @@ pub fn IterGridDimension::widths(self : IterGridDimension) -> Array[Int] {
 pub fn IterGridDimension::measure_rendered(
   records : IterRecords,
   config : SpannedConfig,
-) -> (Array[Int], Array[Int]) {
+) -> (Array[Int32], Array[Int32]) {
   let dims = IterGridDimension::default()
   dims.estimate(records, config)
   (dims.widths(), row_metrics(records, records.count_cols(), config))
@@ -107,7 +107,7 @@ pub fn IterGridDimension::measure_rendered(
 ///|
 pub fn IterGridDimension::set_widths(
   self : IterGridDimension,
-  widths : Array[Int],
+  widths : Array[Int32],
 ) -> Unit {
   self.widths = widths.copy()
 }
@@ -116,7 +116,7 @@ pub fn IterGridDimension::set_widths(
 pub fn IterGridDimension::measure_widths(
   records : IterRecords,
   config : SpannedConfig,
-) -> Array[Int] {
+) -> Array[Int32] {
   measure_axis(records, config, true)
 }
 
@@ -127,8 +127,8 @@ pub fn IterGridDimension::measure_widths(
 pub fn IterGridDimension::measure_heights(
   records : IterRecords,
   config : SpannedConfig,
-  apply_modes? : Bool = false,
-) -> Array[Int] {
+  apply_modes~ : Bool = false,
+) -> Array[Int32] {
   measure_axis(records, config, false, apply_modes~)
 }
 
@@ -136,7 +136,7 @@ pub fn IterGridDimension::measure_heights(
 pub fn IterGridDimension::total_width(
   records : IterRecords,
   config : SpannedConfig,
-) -> Int {
+) -> Int32 {
   IterGridDimension::measure_widths(records, config).fold(init=0, (sum, width) => {
     sum + width
   }) +
@@ -147,7 +147,7 @@ pub fn IterGridDimension::total_width(
 pub fn IterGridDimension::total_height(
   records : IterRecords,
   config : SpannedConfig,
-) -> Int {
+) -> Int32 {
   IterGridDimension::measure_heights(records, config).fold(init=0, (sum, height) => {
     sum + height
   }) +
@@ -159,16 +159,16 @@ fn measure_axis(
   records : IterRecords,
   config : SpannedConfig,
   horizontal : Bool,
-  cached? : Bool = false,
-  apply_modes? : Bool = false,
-) -> Array[Int] {
+  cached~ : Bool = false,
+  apply_modes~ : Bool = false,
+) -> Array[Int32] {
   let count = if horizontal {
     records.count_cols()
   } else {
     records.count_rows()
   }
   let values = Array::make(count, 0)
-  let spans : Array[(Int, Int, Int, Int)] = []
+  let spans : Array[(Int32, Int32, Int32, Int32)] = []
   let spanned = if cached {
     config.col_spans.any(entry => entry.2 > 1) ||
     config.row_spans.any(entry => entry.2 > 1)
@@ -213,7 +213,7 @@ fn measure_axis(
         spans.push((row, col, span, size))
       } else {
         let index = if horizontal { col } else { row }
-        values[index] = Int::max(values[index], size)
+        values[index] = Int32::max(values[index], size)
       }
     }
   }
@@ -229,7 +229,7 @@ fn measure_axis(
   })
   for entry in spans {
     let start = if horizontal { entry.1 } else { entry.0 }
-    let end_ = Int::min(count, start + entry.2)
+    let end_ = Int32::min(count, start + entry.2)
     let mut current = 0
     for index in start..<end_ {
       current += values[index]
