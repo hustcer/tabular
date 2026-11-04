@@ -46,17 +46,19 @@ pub enum Priority {}
 ///|
 /// Choose the lowest or highest index when eligible sizes are equal.
 /// This applies to both columns (left/right) and rows (top/bottom).
+#derive(Eq, Debug)
 pub(all) enum TieBreak {
   First
   Last
-} derive(Eq, Debug)
+}
 
 ///|
 /// Round-robin selection retains its next index. Zero sizes are skipped unless
 /// a negative minimum explicitly makes them eligible for growth.
+#derive(Eq, Debug)
 pub struct PriorityRoundRobin {
   priv mut index : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn PriorityRoundRobin::new() -> PriorityRoundRobin {
@@ -95,7 +97,8 @@ pub impl ResizeSelector for PriorityRoundRobin with fn select(
 
 ///|
 /// Select the lowest eligible index (leftmost column or topmost row).
-pub struct PriorityFirst {} derive(Eq, Debug)
+#derive(Eq, Debug)
+pub struct PriorityFirst {}
 
 ///|
 pub fn PriorityFirst::new() -> PriorityFirst {
@@ -119,7 +122,8 @@ pub impl ResizeSelector for PriorityFirst with fn select(_self, minimums, sizes)
 
 ///|
 /// Select from the highest eligible index (rightmost column or bottommost row).
-pub struct PriorityLast {} derive(Eq, Debug)
+#derive(Eq, Debug)
+pub struct PriorityLast {}
 
 ///|
 pub fn PriorityLast::new() -> PriorityLast {
@@ -143,9 +147,10 @@ pub impl ResizeSelector for PriorityLast with fn select(_self, minimums, sizes) 
 
 ///|
 /// Select a minimum size; equal values use the explicitly chosen tie break.
+#derive(Eq, Debug)
 pub struct PriorityMin {
   priv tie_break : TieBreak
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn PriorityMin::new(tie_break~ : TieBreak) -> PriorityMin {
@@ -170,9 +175,10 @@ pub fn PriorityMin::prefer_first() -> PriorityMin {
 
 ///|
 /// Select a maximum size; equal values use the explicitly chosen tie break.
+#derive(Eq, Debug)
 pub struct PriorityMax {
   priv tie_break : TieBreak
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn PriorityMax::new(tie_break~ : TieBreak) -> PriorityMax {

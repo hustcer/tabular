@@ -1,11 +1,12 @@
 ///|
 /// A table region used by configuration and selection APIs.
+#derive(Eq, Debug)
 pub(all) enum Entity {
   Global
   Row(Int32)
   Col(Int32)
   Cell(Int32, Int32)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Enumerate valid positions in row-major order within an entity.

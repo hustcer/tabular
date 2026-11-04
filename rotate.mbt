@@ -1,10 +1,11 @@
 ///|
 /// Rotate the records while keeping formatting attached to table coordinates.
 /// Use `Reverse::rows(0)` to reverse row order without rotating columns.
+#derive(Eq, Debug)
 pub(all) enum Rotate {
   Left
   Right
-} derive(Eq, Debug)
+}
 
 ///|
 /// Rotate table contents by a quarter turn.

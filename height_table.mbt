@@ -1,10 +1,11 @@
 // Height allocation follows tabled's height settings; see THIRD_PARTY_NOTICES.md.
 
 ///|
+#derive(Debug)
 pub struct TableHeightIncrease[M, P] {
   height : M
   priority : P
-} derive(Debug)
+}
 
 ///|
 pub fn[M] TableHeightIncrease::new(
@@ -56,10 +57,11 @@ pub impl[M : Measurement, P : ResizeSelector] TableOption for TableHeightIncreas
 }
 
 ///|
+#derive(Debug)
 pub struct TableHeightLimit[M, P] {
   height : M
   priority : P
-} derive(Debug)
+}
 
 ///|
 pub fn[M] TableHeightLimit::new(
@@ -132,9 +134,10 @@ fn height_table_measure(table : Table) -> (Int32, Array[Int32]) {
 }
 
 ///|
+#derive(Debug)
 pub struct HeightList {
   heights : Array[Int32]
-} derive(Debug)
+}
 
 ///|
 pub fn HeightList::new(heights : Array[Int32]) -> HeightList {

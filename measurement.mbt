@@ -1,9 +1,10 @@
 ///|
 /// The dimension being measured. This replaces Rust's trait type parameter.
+#derive(Eq, Debug)
 pub(all) enum Attribute {
   Width
   Height
-} derive(Eq, Debug)
+}
 
 ///|
 /// Compute a width or height from the table's records and configuration.
@@ -40,7 +41,8 @@ pub impl Measurement for Int32 with fn measure(self, _table, _attribute) {
 }
 
 ///|
-pub(all) struct Max {} derive(Eq, Debug)
+#derive(Eq, Debug)
+pub(all) struct Max {}
 
 ///|
 pub fn Max::new() -> Max {
@@ -53,7 +55,8 @@ pub fn Max::default() -> Max {
 }
 
 ///|
-pub(all) struct Min {} derive(Eq, Debug)
+#derive(Eq, Debug)
+pub(all) struct Min {}
 
 ///|
 pub fn Min::new() -> Min {
@@ -66,7 +69,8 @@ pub fn Min::default() -> Min {
 }
 
 ///|
-pub(all) struct Percent(Int32) derive(Eq, Debug)
+#derive(Eq, Debug)
+pub(all) struct Percent(Int32)
 
 ///|
 pub fn Percent::new(value : Int32) -> Percent {

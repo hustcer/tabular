@@ -1,11 +1,12 @@
 ///|
 /// Trim whitespace when rendering, without changing records or dimensions.
+#derive(Eq, Debug)
 pub(all) enum TrimStrategy {
   Vertical
   Horizontal
   Both
   None
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl CellOption for TrimStrategy with fn change(self, table, entity) {
@@ -35,10 +36,11 @@ pub impl TableOption for TrimStrategy with fn hint_change(_self) {
 
 ///|
 /// Align each cell as one block (the default), or align its lines separately.
+#derive(Eq, Debug)
 pub(all) enum AlignmentStrategy {
   PerCell
   PerLine
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl CellOption for AlignmentStrategy with fn change(self, table, entity) {

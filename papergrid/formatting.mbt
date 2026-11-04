@@ -1,10 +1,11 @@
 ///|
 /// Rendering-only whitespace and multiline alignment policy.
+#derive(Eq, Debug)
 pub(all) struct Formatting {
   trim_horizontal : Bool
   trim_vertical : Bool
   align_lines : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn Formatting::new(
@@ -22,10 +23,11 @@ pub fn Formatting::default() -> Formatting {
 
 ///|
 /// An ANSI prefix and suffix, kept separate from the visible cell text.
+#derive(Eq, Debug)
 pub(all) struct ANSIBuf {
   prefix : String
   suffix : String
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn ANSIBuf::new(prefix : String, suffix : String) -> ANSIBuf {

@@ -11,10 +11,11 @@ priv enum SplitBehavior {
 }
 
 ///|
+#derive(Eq)
 priv enum SplitDisplay {
   SplitClean
   SplitRetain
-} derive(Eq)
+}
 
 ///|
 pub struct Split {

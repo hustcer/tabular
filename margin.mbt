@@ -1,5 +1,6 @@
 ///|
 /// Outer table spacing. Fill characters are configurable for each side.
+#derive(Debug)
 pub struct Margin {
   left : Int32
   right : Int32
@@ -9,7 +10,7 @@ pub struct Margin {
   fill_right : Char
   fill_top : Char
   fill_bottom : Char
-} derive(Debug)
+}
 
 ///|
 pub fn Margin::new(

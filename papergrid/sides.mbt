@@ -1,9 +1,10 @@
 ///|
 /// A character repeated to occupy an inner or outer indent.
+#derive(Eq, Compare, Debug, Hash)
 pub(all) struct Indent {
   fill : Char
   size : Int32
-} derive(Eq, Compare, Debug, Hash)
+}
 
 ///|
 pub fn Indent::new(size : Int32, fill : Char) -> Indent {
@@ -37,12 +38,13 @@ pub fn Indent::is_empty(self : Indent) -> Bool {
 
 ///|
 /// Values associated with the left, right, top, and bottom of a box.
+#derive(Eq, Compare, Debug, Hash)
 pub(all) struct Sides[T] {
   left : T
   right : T
   top : T
   bottom : T
-} derive(Eq, Compare, Debug, Hash)
+}
 
 ///|
 pub fn[T] Sides::new(left~ : T, right~ : T, top~ : T, bottom~ : T) -> Sides[T] {
@@ -94,10 +96,11 @@ pub fn[T] Sides::is_empty(self : Sides[T?]) -> Bool {
 
 ///|
 /// An offset from the start or end of an axis.
+#derive(Eq, Compare, Debug, Hash)
 pub(all) enum Offset {
   Start(Int32)
   End(Int32)
-} derive(Eq, Compare, Debug, Hash)
+}
 
 ///|
 pub fn Offset::from_int(value : Int32) -> Offset {

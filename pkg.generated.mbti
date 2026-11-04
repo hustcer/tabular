@@ -61,10 +61,11 @@ pub fn AlignmentFill::new(Char) -> Self
 pub impl CellOption for AlignmentFill
 pub impl TableOption for AlignmentFill
 
+#derive(Eq, @debug.Debug)
 pub(all) enum AlignmentStrategy {
   PerCell
   PerLine
-} derive(Eq, @debug.Debug)
+}
 pub fn AlignmentStrategy::change(Self, Table) -> Unit
 pub fn AlignmentStrategy::change_cell(Self, Table, @papergrid.Entity) -> Unit
 pub fn AlignmentStrategy::equal(Self, Self) -> Bool
@@ -75,10 +76,11 @@ pub fn AlignmentStrategy::to_repr(Self) -> @debug.Repr
 pub impl CellOption for AlignmentStrategy
 pub impl TableOption for AlignmentStrategy
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Attribute {
   Width
   Height
-} derive(Eq, @debug.Debug)
+}
 pub fn Attribute::equal(Self, Self) -> Bool
 pub fn Attribute::not_equal(Self, Self) -> Bool
 pub fn Attribute::to_repr(Self) -> @debug.Repr
@@ -126,9 +128,10 @@ pub fn Cell::new(Int32, Int32) -> Self
 pub fn Cell::not(Self, Self) -> Segment
 pub impl Object for Cell
 
+#derive(Eq, @debug.Debug)
 pub struct CellHeightIncrease[M] {
   height : M
-} derive(Eq, @debug.Debug)
+}
 pub fn[M : Measurement] CellHeightIncrease::change(Self[M], Table) -> Unit
 pub fn[M : Measurement] CellHeightIncrease::change_cell(Self[M], Table, @papergrid.Entity) -> Unit
 pub fn[M : Eq] CellHeightIncrease::equal(Self[M], Self[M]) -> Bool
@@ -143,9 +146,10 @@ pub impl[M : Measurement] CellOption for CellHeightIncrease[M]
 pub impl HeightOption for CellHeightIncrease[Int32]
 pub impl[M : Measurement] TableOption for CellHeightIncrease[M]
 
+#derive(Eq, @debug.Debug)
 pub struct CellHeightLimit[M] {
   height : M
-} derive(Eq, @debug.Debug)
+}
 pub fn[M : Measurement] CellHeightLimit::change(Self[M], Table) -> Unit
 pub fn[M : Measurement] CellHeightLimit::change_cell(Self[M], Table, @papergrid.Entity) -> Unit
 pub fn[M : Eq] CellHeightLimit::equal(Self[M], Self[M]) -> Bool
@@ -168,9 +172,10 @@ pub fn[O : Object, M : CellOption] CellSettings::hint_change(Self[O, M]) -> @pap
 pub fn[O, A, B] CellSettings::with_(Self[O, A], B) -> Self[O, Settings[A, B]]
 pub impl[O : Object, M : CellOption] TableOption for CellSettings[O, M]
 
+#derive(Eq, @debug.Debug)
 pub struct Color {
   // private fields
-} derive(Eq, @debug.Debug)
+}
 pub fn Color::as_static_ansi(Self) -> @papergrid.ANSIStr?
 pub fn Color::bg_black() -> Self
 pub fn Color::bg_blue() -> Self
@@ -274,10 +279,11 @@ pub fn Cols::skip(Self, Int32) -> Self
 pub fn Cols::step_by(Self, Int32) -> Self
 pub impl Object for Cols
 
+#derive(Eq, @debug.Debug)
 pub struct CompleteDimension {
   mut widths : Array[Int32]?
   mut heights : Array[Int32]?
-} derive(Eq, @debug.Debug)
+}
 pub fn CompleteDimension::clear(Self) -> Unit
 pub fn CompleteDimension::clear_height(Self) -> Unit
 pub fn CompleteDimension::clear_width(Self) -> Unit
@@ -348,9 +354,10 @@ pub fn[M] Height::increase(M) -> CellHeightIncrease[M]
 pub fn[M] Height::limit(M) -> CellHeightLimit[M]
 pub fn Height::list(Array[Int32]) -> HeightList
 
+#derive(@debug.Debug)
 pub struct HeightList {
   heights : Array[Int32]
-} derive(@debug.Debug)
+}
 pub fn HeightList::change(Self, Table) -> Unit
 pub fn HeightList::from_array(Array[Int32]) -> Self
 pub fn HeightList::from_iter(Iter[Int32]) -> Self
@@ -407,6 +414,7 @@ pub fn IndexBuilder::hide(Self) -> Self
 pub fn IndexBuilder::name(Self, String?) -> Self
 pub fn IndexBuilder::transpose(Self) -> Self
 
+#derive(@debug.Debug)
 pub struct Margin {
   left : Int32
   right : Int32
@@ -416,7 +424,7 @@ pub struct Margin {
   fill_right : Char
   fill_top : Char
   fill_bottom : Char
-} derive(@debug.Debug)
+}
 pub fn Margin::change(Self, Table) -> Unit
 pub fn Margin::fill(Self, left~ : Char, right~ : Char, top~ : Char, bottom~ : Char) -> Self
 pub fn Margin::from_sides(@papergrid.Sides[@papergrid.Indent]) -> Self
@@ -426,9 +434,10 @@ pub fn Margin::to_repr(Self) -> @debug.Repr
 pub fn Margin::to_sides(Self) -> @papergrid.Sides[@papergrid.Indent]
 pub impl TableOption for Margin
 
+#derive(@debug.Debug)
 pub struct MarginColor[C] {
   colors : @papergrid.Sides[C]
-} derive(@debug.Debug)
+}
 pub fn[C : @papergrid.ANSIFmt] MarginColor::change(Self[C], Table) -> Unit
 pub fn MarginColor::empty() -> Self[@papergrid.ANSIStr]
 pub fn[C] MarginColor::filled(C) -> Self[C]
@@ -437,8 +446,9 @@ pub fn[C] MarginColor::new(left~ : C, right~ : C, top~ : C, bottom~ : C) -> Self
 pub fn[C : @debug.Debug] MarginColor::to_repr(Self[C]) -> @debug.Repr
 pub impl[C : @papergrid.ANSIFmt] TableOption for MarginColor[C]
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Max {
-} derive(Eq, @debug.Debug)
+}
 pub fn Max::default() -> Self
 pub fn Max::equal(Self, Self) -> Bool
 pub fn Max::measure(Self, Table, Attribute) -> Int32
@@ -457,8 +467,9 @@ pub fn Merge::horizontal() -> Self
 pub fn Merge::vertical() -> Self
 pub impl TableOption for Merge
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Min {
-} derive(Eq, @debug.Debug)
+}
 pub fn Min::default() -> Self
 pub fn Min::equal(Self, Self) -> Bool
 pub fn Min::measure(Self, Table, Attribute) -> Int32
@@ -488,13 +499,14 @@ pub struct Modify[O] {
 pub fn[O] Modify::new(O) -> Self[O]
 pub fn[O, M] Modify::with_(Self[O], M) -> CellSettings[O, M]
 
+#derive(Compare, Eq, @debug.Debug)
 pub struct Padding {
   left : Int32
   right : Int32
   top : Int32
   bottom : Int32
   fills : @papergrid.Sides[Char]
-} derive(Compare, Eq, @debug.Debug)
+}
 pub fn Padding::change(Self, Table) -> Unit
 pub fn Padding::change_cell(Self, Table, @papergrid.Entity) -> Unit
 pub fn Padding::compare(Self, Self) -> Int32
@@ -515,9 +527,10 @@ pub fn Padding::zero() -> Self
 pub impl CellOption for Padding
 pub impl TableOption for Padding
 
+#derive(Eq, @debug.Debug)
 pub struct PaddingColor[C] {
   colors : @papergrid.Sides[C]
-} derive(Eq, @debug.Debug)
+}
 pub fn[C : @papergrid.ANSIFmt] PaddingColor::change(Self[C], Table) -> Unit
 pub fn[C : @papergrid.ANSIFmt] PaddingColor::change_cell(Self[C], Table, @papergrid.Entity) -> Unit
 pub fn PaddingColor::empty() -> Self[@papergrid.ANSIStr]
@@ -533,10 +546,11 @@ pub fn[C] PaddingColor::to_sides(Self[C]) -> @papergrid.Sides[C]
 pub impl[C : @papergrid.ANSIFmt] CellOption for PaddingColor[C]
 pub impl[C : @papergrid.ANSIFmt] TableOption for PaddingColor[C]
 
+#derive(Compare, Eq, @debug.Debug)
 pub(all) enum PaddingExpand {
   Horizontal
   Vertical
-} derive(Compare, Eq, @debug.Debug)
+}
 pub fn PaddingExpand::change(Self, Table) -> Unit
 pub fn PaddingExpand::change_cell(Self, Table, @papergrid.Entity) -> Unit
 pub fn PaddingExpand::compare(Self, Self) -> Int32
@@ -565,7 +579,8 @@ pub fn PanelConfig::change(Self, Table) -> Unit
 pub fn PanelConfig::hint_change(Self) -> @papergrid.Entity?
 pub impl TableOption for PanelConfig
 
-pub(all) struct Percent(Int32) derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+pub(all) struct Percent(Int32)
 pub fn Percent::equal(Self, Self) -> Bool
 pub fn Percent::measure(Self, Table, Attribute) -> Int32
 pub fn Percent::new(Int32) -> Self
@@ -581,8 +596,9 @@ pub fn Priority::max(tie_break~ : TieBreak) -> PriorityMax
 pub fn Priority::min(tie_break~ : TieBreak) -> PriorityMin
 pub fn Priority::round_robin() -> PriorityRoundRobin
 
+#derive(Eq, @debug.Debug)
 pub struct PriorityFirst {
-} derive(Eq, @debug.Debug)
+}
 pub fn PriorityFirst::default() -> Self
 pub fn PriorityFirst::equal(Self, Self) -> Bool
 pub fn PriorityFirst::fresh(Self) -> &ResizeSelector
@@ -592,8 +608,9 @@ pub fn PriorityFirst::select(Self, Array[Int32], Array[Int32]) -> Int32?
 pub fn PriorityFirst::to_repr(Self) -> @debug.Repr
 pub impl ResizeSelector for PriorityFirst
 
+#derive(Eq, @debug.Debug)
 pub struct PriorityLast {
-} derive(Eq, @debug.Debug)
+}
 pub fn PriorityLast::default() -> Self
 pub fn PriorityLast::equal(Self, Self) -> Bool
 pub fn PriorityLast::fresh(Self) -> &ResizeSelector
@@ -603,9 +620,10 @@ pub fn PriorityLast::select(Self, Array[Int32], Array[Int32]) -> Int32?
 pub fn PriorityLast::to_repr(Self) -> @debug.Repr
 pub impl ResizeSelector for PriorityLast
 
+#derive(Eq, @debug.Debug)
 pub struct PriorityMax {
   // private fields
-} derive(Eq, @debug.Debug)
+}
 pub fn PriorityMax::default() -> Self
 pub fn PriorityMax::equal(Self, Self) -> Bool
 pub fn PriorityMax::fresh(Self) -> &ResizeSelector
@@ -617,9 +635,10 @@ pub fn PriorityMax::select(Self, Array[Int32], Array[Int32]) -> Int32?
 pub fn PriorityMax::to_repr(Self) -> @debug.Repr
 pub impl ResizeSelector for PriorityMax
 
+#derive(Eq, @debug.Debug)
 pub struct PriorityMin {
   // private fields
-} derive(Eq, @debug.Debug)
+}
 pub fn PriorityMin::default() -> Self
 pub fn PriorityMin::equal(Self, Self) -> Bool
 pub fn PriorityMin::fresh(Self) -> &ResizeSelector
@@ -631,9 +650,10 @@ pub fn PriorityMin::select(Self, Array[Int32], Array[Int32]) -> Int32?
 pub fn PriorityMin::to_repr(Self) -> @debug.Repr
 pub impl ResizeSelector for PriorityMin
 
+#derive(Eq, @debug.Debug)
 pub struct PriorityRoundRobin {
   // private fields
-} derive(Eq, @debug.Debug)
+}
 pub fn PriorityRoundRobin::default() -> Self
 pub fn PriorityRoundRobin::equal(Self, Self) -> Bool
 pub fn PriorityRoundRobin::fresh(Self) -> &ResizeSelector
@@ -654,10 +674,11 @@ pub fn Reverse::rows(Int32) -> Self
 pub fn Reverse::take(Self, Int32) -> Self
 pub impl TableOption for Reverse
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Rotate {
   Left
   Right
-} derive(Eq, @debug.Debug)
+}
 pub fn Rotate::change(Self, Table) -> Unit
 pub fn Rotate::equal(Self, Self) -> Bool
 pub fn Rotate::hint_change(Self) -> @papergrid.Entity?
@@ -852,11 +873,12 @@ pub fn Style::top(Self, Char) -> Self
 pub fn Style::vertical(Self, Char) -> Self
 pub impl TableOption for Style
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SuffixLimit {
   Cut
   Ignore
   Replace(Char)
-} derive(Eq, @debug.Debug)
+}
 pub fn SuffixLimit::equal(Self, Self) -> Bool
 pub fn SuffixLimit::not_equal(Self, Self) -> Bool
 pub fn SuffixLimit::to_repr(Self) -> @debug.Repr
@@ -907,10 +929,11 @@ pub fn Table::total_height(Self) -> Int32
 pub fn Table::total_width(Self) -> Int32
 pub fn[T : TableOption] Table::with_(Self, T) -> Self
 
+#derive(@debug.Debug)
 pub struct TableHeightIncrease[M, P] {
   height : M
   priority : P
-} derive(@debug.Debug)
+}
 pub fn[M : Measurement, P : ResizeSelector] TableHeightIncrease::change(Self[M, P], Table) -> Unit
 pub fn[M : Measurement, P : ResizeSelector] TableHeightIncrease::hint_change(Self[M, P]) -> @papergrid.Entity?
 pub fn[M] TableHeightIncrease::new(M) -> Self[M, PriorityRoundRobin]
@@ -918,10 +941,11 @@ pub fn[M, P, Q] TableHeightIncrease::priority(Self[M, P], Q) -> Self[M, Q]
 pub fn[M : @debug.Debug, P : @debug.Debug] TableHeightIncrease::to_repr(Self[M, P]) -> @debug.Repr
 pub impl[M : Measurement, P : ResizeSelector] TableOption for TableHeightIncrease[M, P]
 
+#derive(@debug.Debug)
 pub struct TableHeightLimit[M, P] {
   height : M
   priority : P
-} derive(@debug.Debug)
+}
 pub fn[M : Measurement, P : ResizeSelector] TableHeightLimit::change(Self[M, P], Table) -> Unit
 pub fn[M : Measurement, P : ResizeSelector] TableHeightLimit::hint_change(Self[M, P]) -> @papergrid.Entity?
 pub fn[M] TableHeightLimit::new(M) -> Self[M, PriorityRoundRobin]
@@ -944,20 +968,22 @@ pub fn TextCleanup::remove_control_chars(Self) -> Self
 pub impl CellOption for TextCleanup
 pub impl TableOption for TextCleanup
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TieBreak {
   First
   Last
-} derive(Eq, @debug.Debug)
+}
 pub fn TieBreak::equal(Self, Self) -> Bool
 pub fn TieBreak::not_equal(Self, Self) -> Bool
 pub fn TieBreak::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TrimStrategy {
   Vertical
   Horizontal
   Both
   None
-} derive(Eq, @debug.Debug)
+}
 pub fn TrimStrategy::change(Self, Table) -> Unit
 pub fn TrimStrategy::change_cell(Self, Table, @papergrid.Entity) -> Unit
 pub fn TrimStrategy::equal(Self, Self) -> Bool

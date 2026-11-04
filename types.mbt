@@ -102,13 +102,14 @@ pub enum Setting {
 }
 
 ///|
+#derive(Eq, Compare, Debug)
 pub struct Padding {
   left : Int32
   right : Int32
   top : Int32
   bottom : Int32
   fills : @papergrid.Sides[Char]
-} derive(Eq, Compare, Debug)
+}
 
 ///|
 pub struct HorizontalLine {

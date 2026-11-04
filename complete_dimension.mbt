@@ -1,9 +1,10 @@
 ///|
 /// Cached column widths and row heights. Options invalidate only affected axes.
+#derive(Eq, Debug)
 pub struct CompleteDimension {
   mut widths : Array[Int32]?
   mut heights : Array[Int32]?
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn CompleteDimension::default() -> CompleteDimension {

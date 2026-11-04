@@ -1,9 +1,10 @@
 ///|
+#derive(Eq, Debug)
 pub(all) enum SuffixLimit {
   Cut
   Ignore
   Replace(Char)
-} derive(Eq, Debug)
+}
 
 ///|
 pub struct Truncate[M, P] {

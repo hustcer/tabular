@@ -1,9 +1,10 @@
 ///|
 /// Dimensions computed using cached cell text widths and line counts.
+#derive(Eq, Debug)
 pub struct PeekableGridDimension {
   mut widths : Array[Int32]
   mut heights : Array[Int32]
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn PeekableGridDimension::default() -> PeekableGridDimension {

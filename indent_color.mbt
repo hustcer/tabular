@@ -1,8 +1,9 @@
 ///|
 /// Independent colors for the four padding sides.
+#derive(Eq, Debug)
 pub struct PaddingColor[C] {
   colors : Sides[C]
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn[C] PaddingColor::new(
@@ -64,9 +65,10 @@ pub impl[C : @papergrid.ANSIFmt] TableOption for PaddingColor[C] with fn change(
 }
 
 ///|
+#derive(Debug)
 pub struct MarginColor[C] {
   colors : Sides[C]
-} derive(Debug)
+}
 
 ///|
 pub fn[C] MarginColor::new(

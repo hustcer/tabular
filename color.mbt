@@ -1,10 +1,11 @@
 ///|
 /// A reusable ANSI text style. Predefined colors use lowercase constructors
 /// in place of Rust's associated constants.
+#derive(Eq, Debug)
 pub struct Color {
   priv ansi : @papergrid.ANSIBuf
   priv static_ : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn Color::new(prefix : String, suffix : String) -> Color {

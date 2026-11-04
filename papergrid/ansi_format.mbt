@@ -1,10 +1,11 @@
 ///|
 /// A pair of ANSI sequences with the borrowed-style API used by papergrid.
 /// MoonBit strings are shared immutable values, so no explicit lifetime is needed.
+#derive(Eq, Debug)
 pub(all) struct ANSIStr {
   prefix : String
   suffix : String
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn ANSIStr::new(prefix : String, suffix : String) -> ANSIStr {

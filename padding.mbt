@@ -80,10 +80,11 @@ pub fn Margin::from_sides(sides : Sides[Indent]) -> Margin {
 }
 
 ///|
+#derive(Eq, Compare, Debug)
 pub(all) enum PaddingExpand {
   Horizontal
   Vertical
-} derive(Eq, Compare, Debug)
+}
 
 ///|
 pub impl CellOption for PaddingExpand with fn change(self, table, entity) {

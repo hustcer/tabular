@@ -21,9 +21,10 @@ pub impl HeightOption for @papergrid.HeightMode with fn to_mode(self) {
 ///   assert_eq(table.total_height(), 10)
 /// }
 /// ```
+#derive(Eq, Debug)
 pub struct CellHeightIncrease[M] {
   height : M
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn[M] CellHeightIncrease::new(height : M) -> CellHeightIncrease[M] {
@@ -81,9 +82,10 @@ pub impl[M : Measurement] TableOption for CellHeightIncrease[M] with fn hint_cha
 
 ///|
 /// Limit the number of text lines. ANSI styles remain balanced on retained lines.
+#derive(Eq, Debug)
 pub struct CellHeightLimit[M] {
   height : M
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn[M] CellHeightLimit::new(height : M) -> CellHeightLimit[M] {
