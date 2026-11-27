@@ -39,9 +39,6 @@ import {
 
 Examples that use `@papergrid` also need `"hustcer/tabular/papergrid"` in that
 import block. Use the documentation matching your installed package version;
-0.6.0 is currently marked unreleased in the [changelog](CHANGELOG.md).
-This source tree is validated with `moon 0.1.20260827` and uses `moon.mod`
-and `moon.pkg` manifests.
 
 ## Quick Start
 
