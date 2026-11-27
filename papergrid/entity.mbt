@@ -36,7 +36,7 @@ pub fn Entity::iter(
   }
   let mut row = row_start
   let mut col = col_start
-  Iter::new(() => {
+  Iter(() => {
     guard row < row_end && col < col_end else { return None }
     let position = (row, col)
     col += 1

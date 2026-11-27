@@ -223,7 +223,7 @@ fn unique_cells(cells : Array[(Int32, Int32)]) -> Array[(Int32, Int32)] {
   let result = []
   cells.each(cell => {
     if !seen.contains(cell) {
-      seen.add(cell)
+      seen.insert(cell)
       result.push(cell)
     }
   })
@@ -236,7 +236,7 @@ fn unique_indexes(indexes : Array[Int32]) -> Array[Int32] {
   let result = []
   indexes.each(index => {
     if !seen.contains(index) {
-      seen.add(index)
+      seen.insert(index)
       result.push(index)
     }
   })
